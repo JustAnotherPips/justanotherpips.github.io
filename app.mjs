@@ -1,5 +1,3 @@
-import { listingDrafts } from './listing-drafts/drafts.mjs';
-
 const byId = id => document.getElementById(id);
 
 for (const trigger of document.querySelectorAll('[data-modal]')) {
@@ -15,57 +13,7 @@ for (const trigger of document.querySelectorAll('[data-modal]')) {
   panel.addEventListener('click', e => { if (e.target === panel) panel.close(); });
 }
 
-const form = byId('listing');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-let feedbackTimer;
-function writeDraft(id, text, highlight) {
-  const output = byId(id);
-  const price = text.match(/₱[\d,]+/g)?.at(-1);
-  if (!highlight || reduced.matches || !price) {
-    output.textContent = text;
-    return;
-  }
-  const start = text.lastIndexOf(price);
-  const updated = document.createElement('span');
-  updated.textContent = price;
-  updated.className = 'price-change';
-  output.replaceChildren(text.slice(0, start), updated, text.slice(start + price.length));
-}
-function renderDrafts(event) {
-  const state = form.elements.state.value;
-  byId('price').disabled = state === 'sold';
-  clearTimeout(feedbackTimer);
-  byId('draft-status').textContent = '';
-  for (const input of [byId('item'), byId('price')]) {
-    input.removeAttribute('aria-invalid');
-    input.removeAttribute('aria-describedby');
-  }
-  try {
-    const drafts = listingDrafts({
-      state, title: byId('item').value, price: byId('price').valueAsNumber
-    });
-    writeDraft('fb', drafts.facebook, event?.target === byId('price'));
-    writeDraft('dc', drafts.discord, event?.target === byId('price'));
-    byId('results').hidden = false;
-    byId('invalid').hidden = true;
-    if (event) feedbackTimer = setTimeout(() => {
-      byId('draft-status').textContent = state === 'sold'
-        ? 'Both drafts now show sold notices.'
-        : 'Both drafts updated. ' + drafts.facebook;
-    }, 450);
-  } catch (e) {
-    byId('results').hidden = true;
-    const input = byId('item').value.trim() ? byId('price') : byId('item');
-    input.setAttribute('aria-invalid', 'true');
-    input.setAttribute('aria-describedby', 'invalid');
-    if (byId('invalid').textContent !== e.message) byId('invalid').textContent = e.message;
-    byId('invalid').hidden = false;
-  }
-}
-form.addEventListener('submit', e => e.preventDefault());
-form.addEventListener('input', renderDrafts);
-form.addEventListener('reset', event => setTimeout(() => renderDrafts(event), 0));
-renderDrafts();
 
 // A single SELECT over the displayed rows. Never evaluate input as JS or send it to a database.
 const query = byId('query');
@@ -225,7 +173,6 @@ for (const region of [document.querySelector('.gallery'), viewer]) {
 }
 const steps = all('[data-show]');
 const compact = matchMedia('(max-width: 750px)');
-let manualPosition;
 function focusScreen(index) {
   const changed = detailIndex !== index;
   detailIndex = index;
@@ -236,7 +183,6 @@ function focusScreen(index) {
   if (changed) switchImage(byId('detail-img'), index);
 }
 steps.forEach((btn, i) => btn.addEventListener('click', () => {
-  manualPosition = window.scrollY;
   focusScreen(i);
 }));
 compact.addEventListener('change', () => focusScreen(detailIndex));
@@ -265,19 +211,35 @@ function compare(index) {
 settings.forEach((button, i) => button.addEventListener('click', () => compare(i)));
 compare(0);
 
-const manila = { timeZone: 'Asia/Manila', hour: 'numeric' };
-const clock = new Intl.DateTimeFormat('en-US', { ...manila, minute: '2-digit' });
-const hour = new Intl.DateTimeFormat('en-GB', { ...manila, hourCycle: 'h23' });
-function tick() {
-  const now = new Date();
-  const h = Number(hour.format(now));
-  byId('local').textContent = clock.format(now);
-  document.querySelector('.cat').classList.toggle('asleep', h < 6 || h >= 18);
-}
+const clock = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'Asia/Manila', hour:'numeric', minute:'2-digit'
+});
+function tick() { byId('local').textContent = clock.format(new Date()); }
 tick();
-setInterval(tick, 15000);
+setInterval(tick, 30000);
 
+// Only a deliberate inquiry changes the contact prompt. No information is sent here.
 const email = document.querySelector('.email');
+const heading = byId('contact-heading');
+const lead = heading.querySelector('span');
+const promptEnd = heading.querySelector('em');
+const promptCopy = heading.nextElementSibling;
+const address = email.getAttribute('href');
+const topics = {
+  general: [lead.textContent, promptEnd.textContent, promptCopy.textContent, ''],
+  app: ['What should your', 'app do?', 'Tell me who will use it and the first thing they should be able to do. If you already have a website or app, you can include a link.', 'Web or Android app'],
+  workflow: ['Which task takes', 'too much time?', 'Tell me what starts the task, which tools you use and what you copy or check by hand. A made-up example is fine.', 'Workflow automation'],
+  bug: ['What went', 'wrong?', 'Tell me what you tried, what you expected and what happened instead. Mention the device or browser where you saw it.', 'Testing and debugging']
+};
+for (const link of all('a[href="#contact"]')) {
+  link.addEventListener('click', () => {
+    const [start, end, body, subject] = topics[link.dataset.topic || 'general'];
+    lead.textContent = start;
+    promptEnd.textContent = end;
+    promptCopy.textContent = body;
+    email.href = subject ? address + '?subject=' + encodeURIComponent(subject) : address;
+  });
+}
 let copyTimer;
 byId('copy-email').addEventListener('click', async () => {
   const status = byId('copy-status');
@@ -296,73 +258,35 @@ byId('copy-email').addEventListener('click', async () => {
   copyTimer = setTimeout(() => { status.textContent = ''; }, 5000);
 });
 
-// The scroll position drives the tour. Visitors keep native scrolling and can select any screen.
+// Position hints only. Scrolling never changes a demo or chooses a screen.
 const topBar = document.querySelector('header');
-const gal = document.querySelector('.devices');
-const guide = document.querySelector('.walk-copy');
 const links = all('.navlinks a[href^="#"]');
 const chapters = links.map(link => byId(link.hash.slice(1)));
 let pending = false;
 function updatePosition() {
   pending = false;
   const y = Math.max(0, window.scrollY);
-  const h = window.innerHeight;
-  const range = Math.max(1, document.documentElement.scrollHeight - h);
+  const range = Math.max(1, document.documentElement.scrollHeight - innerHeight);
   const pct = Math.min(1, y / range);
-  const offset = guide.getBoundingClientRect();
-  const selected = chapters.findLastIndex(section => section.getBoundingClientRect().top < h * .35);
-  const includeAbout = location.hash === '#about' && chapters[1].getBoundingClientRect().top > -20;
-  const active = pct > .985 && !includeAbout ? links.length - 1 : selected;
-  const canFollow = manualPosition === undefined || Math.abs(manualPosition - y) > 68;
-  if (!compact.matches && !reduced.matches && canFollow && !viewer.open && offset.top < h && offset.bottom > 0 && !guide.contains(document.activeElement)) {
-    manualPosition = undefined;
-    const i = steps.findLastIndex(step => step.getBoundingClientRect().top < h * .54);
-    const next = Math.max(0, i);
-    if (next !== detailIndex) focusScreen(next);
-  }
+  const selected = chapters.findLastIndex(section => section.getBoundingClientRect().top < innerHeight * .35);
+  const about = location.hash === '#about' && byId('about').getBoundingClientRect().top > -20;
+  const active = pct > .985 && !about ? links.length - 1 : selected;
   topBar.classList.toggle('scrolled', y > 10);
   topBar.style.setProperty('--read', String(pct));
-  if (!reduced.matches && !compact.matches) {
-    gal.style.setProperty('--drift', Math.min(15, y * .034) + 'px');
-  } else gal.style.removeProperty('--drift');
   links.forEach((link, i) => {
     if (i === active) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
   });
 }
-function requestUpdate(){
+function requestUpdate() {
   if (!pending) {
     pending = true;
     requestAnimationFrame(updatePosition);
   }
 }
-window.addEventListener('scroll', requestUpdate, {passive: true});
+window.addEventListener('scroll', requestUpdate, {passive:true});
 window.addEventListener('resize', requestUpdate);
 window.addEventListener('hashchange', requestUpdate);
 window.addEventListener('load', requestUpdate);
 if ('ResizeObserver' in window) new ResizeObserver(requestUpdate).observe(document.body);
 requestUpdate();
-
-// Only animate content that starts below the viewport. Hash links and keyboard focus stay usable.
-const arrivals = all('.project > .copy, .editor, .turn-example, .bio, .contact');
-if ('IntersectionObserver' in window && !reduced.matches) {
-  const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) if (entry.isIntersecting) {
-      entry.target.classList.remove('waiting');
-      observer.unobserve(entry.target);
-    }
-  }, {rootMargin: '0px 0px -3% 0px'});
-  arrivals.forEach(item => {
-    if (item.getBoundingClientRect().top > innerHeight) {
-      item.classList.add('waiting', 'entering');
-      observer.observe(item);
-    }
-  });
-  reduced.addEventListener('change', () => {
-    if (reduced.matches) {
-      observer.disconnect();
-      arrivals.forEach(item => item.classList.remove('waiting', 'entering'));
-    }
-    requestUpdate();
-  });
-}

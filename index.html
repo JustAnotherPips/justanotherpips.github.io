@@ -4,16 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Matthew Rod Tejano | AI Automation &amp; Full-Stack Developer</title>
-<meta name="description" content="Matthew Rod Tejano builds web and Android apps and automates repetitive work. Explore GOM, an AI prototype and Call of Debug, a multiplayer thesis game in development.">
+<meta name="description" content="Matthew Rod Tejano, full-stack developer in the Philippines. Explore a web and Android marketplace, a workflow automation simulation and an interactive SQL debugging exercise.">
 <meta name="theme-color" content="#faf9f6">
 <meta property="og:title" content="Matthew Rod Tejano | Developer portfolio">
-<meta property="og:description" content="Explore GOM, listing automation and Call of Debug, a 2.5D debugging board game in development.">
+<meta property="og:description" content="Explore GOM, a listing automation prototype and Call of Debug, a 2.5D debugging board game in development.">
 <meta property="og:url" content="https://justanotherpips.github.io/">
 <link rel="canonical" href="https://justanotherpips.github.io/">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/Lora-400Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="tabby-held.webp" as="image">
 <link rel="stylesheet" href="style.css">
 <script type="module" src="app.mjs"></script>
+<script type="module" src="post-desk.mjs"></script>
+<script type="module" src="companion.mjs"></script>
 </head>
 <body id="top">
 <svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -21,31 +24,33 @@
 <symbol id="li" viewBox="0 0 24 24"><path fill="currentColor" d="M3 1h18a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2Zm1.5 8V20H8V9Zm1.74-5.5a2 2 0 1 0 .01 4 2 2 0 0 0-.01-4ZM10 9v11h3.42v-5.6c0-3.2 3.7-3.4 3.7 0V20h3.4v-6.6c0-5-4.6-5.7-7.1-3V9Z" fill-rule="evenodd"/></symbol>
 <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5H19V19" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linejoin="round"/></symbol>
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12H21M13 4L21 12 13 20" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"/></symbol>
+<symbol id="build" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"><path d="M12 18H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h15a1 1 0 0 1 1 1v2M2 8h10M6 21h6M9 18v3"/><rect x="15" y="10" width="7" height="11" rx="1.5"/><path d="M18 18.5h1.5"/></g></symbol>
+<symbol id="flow" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"><rect x="2.5" y="3" width="7" height="6.5" rx="1.5"/><rect x="14.5" y="14.5" width="7" height="6.5" rx="1.5"/><path d="M13 6.25h3a2 2 0 0 1 2 2v3m-2.5-2.5L18 11.25l2.5-2.5M11 18H8a2 2 0 0 1-2-2v-3m2.5 2.5L6 13l-2.5 2.5"/></g></symbol>
+<symbol id="inspect" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="10.3" cy="10.3" r="7.5"/><path d="m16 16 5.5 5.5M7 10l2.2 2.3 4.3-4.4"/></g></symbol>
 </defs></svg>
 <a class="skip" href="#work">Skip to projects</a>
 <div class="cover">
 <header>
  <div class="progress" aria-hidden="true"></div>
  <nav class="wrap" aria-label="Main">
-  <a class="logo" href="#top" aria-label="Matthew Rod Tejano, home"><img src="mark.svg" width="74" height="36" alt=""></a>
+  <a class="logo" href="#top" aria-label="Matthew Rod Tejano, home"><img src="mark.svg" width="74" height="36" alt=""><span>Matthew Rod Tejano</span></a>
   <div class="navlinks">
    <a href="#work">Work</a><a href="#about">About</a><a href="Matthew_Rod_Tejano_Resume.pdf">Résumé <svg aria-hidden="true"><use href="#out"/></svg></a>
-   <a class="talk" href="#contact">Contact</a>
+   <a class="talk" href="#contact">Let’s talk <svg aria-hidden="true"><use href="#out"/></svg></a>
   </div>
  </nav>
 </header>
 <main>
 <section class="hero wrap" aria-labelledby="name">
  <div class="intro">
-  <p class="availability"><span></span>Part-time remote &amp; freelance</p>
-  <h1 id="name">Matthew Rod<br><em>Tejano</em></h1>
-  <p class="role">AI Automation &amp; Full-Stack Developer</p>
-  <p class="pitch">I build web and Android apps and automate repetitive work. I’m also the founder of <a href="#marketplace">GOM</a>, a marketplace for Filipino gamers that I run day to day.</p>
-  <div class="actions">
-   <a class="button" href="#work">Explore my work</a>
-   <a href="mailto:matthewtejano242@gmail.com"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>Email me</a>
-   <a href="https://github.com/JustAnotherPips"><svg aria-hidden="true"><use href="#git"/></svg>GitHub</a>
-  </div>
+  <p class="availability"><span></span>Open to freelance &amp; part-time work</p>
+  <h1 id="name">What can I do<br><em>for you?</em></h1>
+  <p class="pitch">I’m Matthew Rod Tejano, a developer in the Philippines. I run a gaming marketplace on web and Android. I’ve also prototyped an AI tool that drafts posts for review.</p>
+  <nav class="services" aria-label="Find a project by what you need">
+   <a href="#drafts"><svg aria-hidden="true"><use href="#flow"/></svg><span>Automate a repetitive task</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+   <a href="#marketplace"><svg aria-hidden="true"><use href="#build"/></svg><span>Build a web or Android app</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+   <a href="#game"><svg aria-hidden="true"><use href="#inspect"/></svg><span>Find and fix a stubborn bug</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  </nav>
  </div>
  <figure class="gallery" aria-label="GOM Android screenshots">
   <div class="devices">
@@ -57,79 +62,113 @@
  </figure>
 </section>
 <div class="wrap" id="work" tabindex="-1">
- <div class="work-title"><h2>Selected work</h2>
- <nav class="index" aria-label="Projects"><a href="#marketplace">Web &amp; mobile</a><a href="#drafts">Automation</a><a href="#game">Thesis game</a></nav></div>
+ <div class="work-title">
+  <h2>Selected work</h2>
+  <div class="cat-place" hidden>
+   <button type="button" class="cat-pet" aria-label="Pet the cat" aria-describedby="cat-hint" aria-controls="cat-reply" aria-expanded="false">
+    <span class="cat" aria-hidden="true" data-pose="sleep"></span>
+   </button>
+   <span class="visually-hidden" id="cat-hint">Tap to pet. Drag past the cat’s outline to pick it up, or use the arrow keys to move it. Scroll to resume its walk. Press Escape to close the bubble or return the cat.</span>
+   <div id="cat-reply" hidden>
+    <p role="status" aria-atomic="true"></p>
+    <div class="cat-actions">
+     <button type="button" data-treat>Give a treat</button>
+     <button type="button" data-nap>Let me nap</button>
+    </div>
+   </div>
+  </div>
+ </div>
  <article class="project gom" id="marketplace">
   <div class="copy">
    <p class="over"><span>01</span> Web &amp; Android</p>
    <h3>GOM <em>Marketplace</em></h3>
-   <p>I founded Gamers Official Marketing so Filipino gamers could browse listings and talk directly to sellers. I run the marketplace, maintain its backend and brought it from the web to Android.</p>
-   <p>Before a release, I test the same tasks a seller would do on a phone, from adding screenshots to answering a buyer’s message.</p>
+   <p>If your customers start on a laptop and finish on a phone, I can help make the same tasks work on both.</p>
+   <p>I founded Gamers Official Marketing, a marketplace for Filipino gamers. I took it from the web to Android and maintain its backend. I test uploads and buyer messages on a real phone before release.</p>
    <div class="links"><a class="link" href="https://gamersofficialmarketing.online/">Visit GOM <svg aria-hidden="true"><use href="#out"/></svg></a><a class="link" href="https://gamersofficialmarketing.online/download">Android release <svg aria-hidden="true"><use href="#out"/></svg></a></div>
    <details class="field-note">
-    <summary>Release notes <span>When the download was one version behind</span></summary>
+    <summary>How I caught an outdated app download</summary>
     <p>Build 9 passed on my Redmi A5, but the public link still served Build 7 from a cache. That meant someone using the official link could install the old app.</p>
     <p>After the cache was cleared, downloads from Manila and Hong Kong matched the signed Build 9 file. I installed the public download on my phone to check the last step myself.</p>
    </details>
    <p class="stack">React Native · Expo · Node.js · Express · PostgreSQL</p>
+   <a class="link inquiry" href="#contact" data-topic="app">Discuss an app idea <svg aria-hidden="true"><use href="#arrow"/></svg></a>
   </div>
   <div class="walk">
    <div class="detail-phone"><button data-modal="viewer" aria-label="Enlarge selected app screen"><img id="detail-img" width="674" height="1536" alt="GOM marketplace" src="marketplace.webp"></button></div>
-   <div class="walk-copy"><h4>Inside the app</h4>
+   <div class="walk-copy"><h4>Explore the app</h4>
    <button data-show="0" aria-pressed="true">Find a listing<svg aria-hidden="true"><use href="#arrow"/></svg></button><p>Compare listings by game, rank and price.</p>
    <button data-show="1" aria-pressed="false">Sell an account<svg aria-hidden="true"><use href="#arrow"/></svg></button><p>Add account details, attach screenshots and review before posting.</p>
    <button data-show="2" aria-pressed="false">Check a guide<svg aria-hidden="true"><use href="#arrow"/></svg></button><p>Read game-specific advice in the Safety Center before a trade.</p>
    </div>
   </div>
  </article>
- <article class="project" id="drafts">
+ <article class="project" id="drafts" aria-labelledby="post-desk">
   <div class="copy">
    <p class="over"><span>02</span> Workflow automation</p>
-   <h3>One listing, <em>two drafts</em></h3>
-   <p>Writing two captions for the same listing is an easy way to leave an old price in one of them. I use one price and one availability setting to generate both drafts.</p>
-   <p>Try changing ₱2,450 to ₱1,950. Choose <strong>Sold</strong> to replace both drafts with sold notices. Nothing gets posted or taken down.</p>
-   <a class="link" href="https://github.com/JustAnotherPips/JustAnotherPips/tree/main/listing-drafts"><svg aria-hidden="true"><use href="#git"/></svg>View code and five tests <svg aria-hidden="true"><use href="#out"/></svg></a>
-   <details class="field-note prototype" id="post-desk">
-    <summary>GOM Post Desk · Prototype <span>From a local AI draft to a human edit</span></summary>
-    <p>I built a separate prototype that runs a language model locally. For this test, I asked it to invite players to browse by game and ask sellers a question.</p>
-    <figure><img src="post-desk.png" loading="lazy" alt="Post Desk shows this local AI draft pending review. Browse GOM listings by game. Ask sellers a question. Invite discussion.">
-     <figcaption>Actual prototype output from a sample brief. No customer data.</figcaption></figure>
-    <p>“Invite discussion” reads like an instruction to the writer. I’d replace it with a step a buyer can take.</p>
-    <blockquote>Find your game on GOM, open a listing and tap Chat Seller to ask what’s included.</blockquote>
-    <p class="review-label">Suggested edit for review · Unpublished</p>
-   </details>
+   <h3 id="post-desk">GOM <em>Post Desk</em></h3>
+   <p>A seller updates a listing, but the old offer stays in the group chat. Buyers can end up asking about an item that’s already sold.</p>
+   <p>Try this simulation of a private prototype. Lower the price and mark the item sold to see the same Discord post change both times.</p>
   </div>
-  <section class="editor surface" aria-labelledby="try-title">
-   <div class="paneltop"><h4 id="try-title">Try the workflow</h4><button class="minor" type="reset" form="listing">Reset</button></div>
-   <p>This demo uses fixed templates. Your edits stay in this browser. No AI model runs here.</p>
-   <form id="listing" novalidate>
-  <label>Item name<input id="item" maxlength="70" value="Gaming headset" autocomplete="off"></label>
-  <div class="fields"><label>Price in PHP<input type="number" inputmode="numeric" min="1" max="9999999" step="1" value="2450" id="price"></label>
-  <fieldset><legend>Status</legend><label><input type="radio" name="state" value="available" checked> Available</label><label><input type="radio" name="state" value="sold"> Sold</label></fieldset></div>
- </form>
- <div>
-  <p id="invalid" role="alert" hidden></p>
-  <span class="visually-hidden" role="status" id="draft-status"></span>
-  <div id="results"><section><strong>Facebook draft</strong><p id="fb"></p></section><section><strong>Discord draft</strong><p id="dc"></p></section></div>
- </div>
-
+  <section class="pd surface" id="pd-demo" aria-label="Simulated Discord announcement">
+   <div class="pd-heading"><p>Simulation</p><span>No live AI or posting</span></div>
+   <div class="pd-screen" hidden>
+    <div class="pd-source">
+     <div class="pd-visual" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6 8h17l12 12-15 15L6 21z"/><circle cx="13.5" cy="15" r="2.6"/><path d="m16 25 9-9m-5 13 9-9"/></svg></div>
+     <div><span>Fictional listing</span><strong>Aster Vale account</strong></div>
+     <span class="pd-price">₱2,500</span>
+    </div>
+    <div class="pd-post">
+     <div class="pd-channel"><span>Discord announcement</span><span>Message M-07</span></div>
+     <div class="pd-ad">
+      <p class="pd-body">Aster Vale account</p>
+      <p class="pd-offer">Available for ₱2,500</p>
+      <div class="pd-links"><span>View listing</span><span>Browse GOM</span></div>
+     </div>
+    </div>
+   </div>
+   <div class="pd-story">
+    <div class="pd-track" role="group" aria-label="Choose a moment" hidden></div>
+    <ol class="pd-steps">
+     <li><h4>One announcement</h4><p>Post Desk saves the message ID, M-07, so it can edit this post instead of sending another one.</p></li>
+     <li><h4>The price drops</h4><p>The seller drops the price from ₱2,500 to ₱2,250. The original post now shows the lower price.</p></li>
+     <li><h4>The item sells</h4><p>The sold notice replaces the price. The listing link disappears, but buyers can still browse GOM.</p></li>
+     <li><h4>The sold notice stays</h4><p>In this example, the late price update was dated before the sale. Post Desk ignored that update.</p></li>
+    </ol>
+    <span class="pd-status visually-hidden" role="status" aria-atomic="true"></span>
+    <div class="pd-controls" hidden>
+     <button type="button" class="button pd-next"><span>Lower the price</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+     <button type="button" class="minor pd-back">Back</button>
+    </div>
+   </div>
   </section>
+  <div class="copy pd-notes">
+   <p>A bike shop could use this idea to update a single sale post. Customers could check the original message for the latest price or see that the bike sold.</p>
+   <details class="field-note">
+    <summary>What if an update arrives late?</summary>
+    <p>A rule can queue a Discord post when its checks pass. This example starts with an approved fictional listing that passed those checks.</p>
+    <p>In the prototype test, a duplicate was skipped. A price update arrived after the simulated sale. It had an earlier timestamp than the sale, so the prototype ignored it and the offer stayed closed.</p>
+    <p>The test used an explicit sold status. A listing disappearing from view alone doesn’t establish a sale.</p>
+   </details>
+   <p class="stack">JavaScript · Node.js · SQLite</p>
+   <a class="link inquiry" href="#contact" data-topic="workflow">Talk about a task you repeat <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  </div>
  </article>
  <article class="project" id="game" aria-labelledby="game-heading">
   <div class="copy">
-   <p class="over"><span>03</span> Thesis game · In development</p>
+   <p class="over"><span>03</span> Testing &amp; debugging</p>
    <h3 id="game-heading">Call of <em>Debug</em></h3>
-   <p>I’m the <strong>main developer</strong> of our Computer Science thesis game at STI College Bacoor. In this 2.5D turn-based board game, 2–4 players compete online to reach the end of a 75-tile board.</p>
-   <p>I set up the project repository, connected the Unity client to the multiplayer backend with SignalR and built the lobby code system. A host creates a room and shares its code so other players can join.</p>
-   <p>On a challenge tile, players fix faulty code in an embedded editor and run it. The game checks the output against test cases and shows errors and feedback. Fix the bug before time runs out to keep the tile.</p>
+   <p>I can help turn “sometimes it fails” into a repeatable test. In this example, a scoring rule rejects someone who earns exactly 80 points. Can you find the mistake?</p>
+   <p>I’m the main developer of Call of Debug, a multiplayer thesis game in development. I connected Unity to the multiplayer backend with SignalR and built the lobby code system for two to four players.</p>
+   <p>The game checks each fix against test cases. I also investigated delays that kept other players waiting while one player’s code ran.</p>
    <p class="stack">Unity · C# · ASP.NET Core · SignalR · PostgreSQL</p>
+   <a class="link inquiry" href="#contact" data-topic="bug">Describe a bug <svg aria-hidden="true"><use href="#arrow"/></svg></a>
   </div>
   <figure class="turn-example surface">
    <img src="turn.svg" alt="" width="480" height="220">
    <figcaption>
     <p class="turn-label">Illustrated turn · SQL</p>
     <h4>Can you keep tile 7?</h4>
-    <p>You roll a two from tile 5. The query on tile 7 skips a player with exactly 80 points. Edit the query, run it and check the result.</p>
+    <p>Roll a two from tile 5. To keep tile 7, fix a query so every player with at least 80 points qualifies.</p>
     <button class="button" data-modal="game-demo" aria-haspopup="dialog">Open SQL editor</button>
     <p class="demo-limit">Simplified browser exercise with sample scores.</p>
    </figcaption>
@@ -169,13 +208,13 @@
  <h2>About me</h2>
  <div>
   <p>I’m a third-year Computer Science student at STI College Bacoor in the Philippines. At GOM, I spend part of my day reviewing listings, planning Facebook posts and keeping transaction records.</p>
-  <p>That’s where I find tasks worth automating. When I have to enter the same price twice, I start thinking about how to make one update enough.</p>
+  <p>That’s where I find tasks worth automating. For example, I built a prototype that uses a local AI model to draft captions from listing details. I can review the wording and check the price before sharing a post.</p>
   <a class="link" href="Matthew_Rod_Tejano_Resume.pdf">View my one-page résumé <svg aria-hidden="true"><use href="#out"/></svg></a>
  </div>
 </section>
 <section class="contact wrap" id="contact" aria-labelledby="contact-heading">
- <div><h2 id="contact-heading">What are you<br><em>working on?</em></h2>
- <p>Tell me about a task you do by hand, a feature you need or a bug you can’t pin down. I’m available for part-time remote work and freelance projects.</p></div>
+ <div><h2 id="contact-heading"><span>Where are you</span><br><em>getting stuck?</em></h2>
+ <p>Tell me what you’re doing today and what you’d like to change. A few lines about the task, the feature or the bug are enough.</p></div>
  <div class="reach">
   <a class="email" href="mailto:matthewtejano242@gmail.com">matthewtejano242@gmail.com</a>
   <div class="links"><button type="button" class="minor" id="copy-email">Copy email</button>
@@ -189,12 +228,6 @@
 <footer class="wrap">
  <a class="logo" href="#top"><img src="mark.svg" width="74" height="36" alt="">Matthew Rod Tejano</a>
  <span class="clock">
-  <svg class="cat" aria-hidden="true" viewBox="0 0 42 32" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
-   <g class="day"><path d="M12 27C6 22 11 15 15 12Q13 10 14 3L19 7Q22 6 25 7L30 3L29 11Q29 14 25 16L27 26Q30 26 30 28H13C8 28 3 28 3 24Q3 21 6 21"/>
-   <path d="M16 27L18 20M22 20L23 27M18 11v.7M25 11v.7M21 13h1M12 13l4 1M28 14l4-1"/></g>
-   <g class="night"><path d="M7 24C1 16 11 7 23 9Q34 10 37 21C39 29 26 29 16 28C10 28 9 24 14 24H25Q31 24 30 20M8 23Q5 22 5 19L4 13L10 16L15 15L19 12L20 20L18 23"/>
-   <path d="M8 20q1 1 2 0M14 20q1 1 2 0M11.5 22h1M21 18q4-4 8-1"/></g>
-  </svg>
   Philippines <time id="local"></time>
  </span>
  <div><a href="https://github.com/JustAnotherPips">GitHub <svg aria-hidden="true"><use href="#out"/></svg></a><a href="https://www.linkedin.com/in/matthew-rod-m-tejano-755a6022a/">LinkedIn <svg aria-hidden="true"><use href="#out"/></svg></a><a href="#top" aria-label="Back to top"><svg aria-hidden="true"><use href="#arrow"/></svg></a></div>

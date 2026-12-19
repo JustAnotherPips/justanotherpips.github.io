@@ -1,17 +1,23 @@
 # Matthew Rod Tejano
 
-[Portfolio](https://justanotherpips.github.io/) · [Résumé](https://justanotherpips.github.io/Matthew_Rod_Tejano_Resume.pdf) · [GitHub](https://github.com/JustAnotherPips)
+[Portfolio](https://justanotherpips.github.io/) · [Résumé](Matthew_Rod_Tejano_Resume.pdf) · [GitHub](https://github.com/JustAnotherPips)
 
-This site includes a GOM Android walkthrough, a listing workflow and an illustrated turn inspired by Call of Debug, a 2.5D multiplayer thesis game in development. As main developer, I set up the repository, connected Unity to the multiplayer backend and implemented joining by lobby code.
+The homepage lets visitors start with a task. Each example links to a short, relevant inquiry. The email link opens a draft with a suggested subject. The site never submits a message.
 
-The game runs edited code and checks the output against test cases. The separate portfolio exercise uses JavaScript to evaluate a limited SELECT query over sample scores. It sends no queries to a database. The listing demo drafts captions locally and never posts them.
+## Selected work
 
-## Preview locally
+- **GOM Marketplace** shows the Android app for a gaming marketplace. Use the arrows, swipe, or pick a screen to explore listing creation and safety guides. Select the center phone to enlarge it.
+- **GOM Post Desk** illustrates a private automation prototype with a fictional listing. A rule can queue a Discord job when its checks pass. The simulation starts with one announcement after those checks. Lower the price from ₱2,500 to ₱2,250, mark the listing sold and try an older update. The same message, M-07, loses its price and listing link when sold. In this example, the late price update was older than the simulated sale and was ignored. The bike shop is a possible adaptation. The demo sends no requests to a model, account or posting service. Select any step or use the action buttons. The steps also read in order without JavaScript.
+- **Call of Debug** includes an illustrated turn from a multiplayer thesis project in development. The browser exercise checks a limited SELECT query against sample scores using JavaScript. It never connects to a database. The optional timing chart covers one earlier local test of the C# code runner.
 
-Run `python -m http.server 8000` in the repository root and open http://localhost:8000/. No build step or API key is needed.
+## Local preview
 
-GitHub Pages serves the root of the main branch. The listing rules and tests are also available in the [example repository](https://github.com/JustAnotherPips/JustAnotherPips/tree/main/listing-drafts).
+From the extracted directory containing `index.html`, run `python -m http.server 8000 --bind 127.0.0.1` and open http://127.0.0.1:8000/ in a browser. The source uses JavaScript modules. It needs a static server and no build step, API key or package installation. GitHub Pages can serve the files from the repository root.
 
-## Credits
+## Interactions
 
-The screenshots show GOM for Android and a test draft from the GOM Post Desk prototype. The board illustration was drawn for this portfolio. The fonts in `fonts/` include their SIL Open Font License files.
+The gallery and project examples stay on the selected screen until the visitor chooses another. The pixel tabby in `companion.mjs` follows the section dividers on scroll. It uses the margins or a gap in the phone header when changing sections. Select the cat to pet it, give it a treat or let it nap. A tap, stationary press or small movement inside the original button keeps the cat grounded. Drag beyond the button and its small buffer to pick it up. The buffer is four pixels for a mouse or pen and nine for touch. The cat stays in the hanging pose until release, even if you move back inside. Drag with a mouse or finger, or focus the cat and use the arrow keys to move it. The cat stays where it lands until scrolling resumes. It moves clear of links and buttons when possible. To resume, return to the first divider and select Follow me. Escape closes the bubble. The cat stays at the first divider when reduced motion is enabled.
+
+## Assets
+
+The screenshots show GOM for Android. The board illustration represents a sample turn. The pixel tabby has four resting and reaction poses, a four-frame walk cycle and a separate pickup sprite. Font licenses are included in `fonts/`.
