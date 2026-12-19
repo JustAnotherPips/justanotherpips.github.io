@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Matthew Rod Tejano | AI Automation &amp; Full-Stack Developer</title>
-<meta name="description" content="Founder of GOM and a developer based in the Philippines. See the Android app, test a listing automation and explore a C# performance investigation.">
+<meta name="description" content="Matthew Rod Tejano builds web and Android apps and automates repetitive work. Explore GOM, an AI prototype and Call of Debug, a multiplayer thesis game in development.">
 <meta name="theme-color" content="#faf9f6">
 <meta property="og:title" content="Matthew Rod Tejano | Developer portfolio">
-<meta property="og:description" content="Explore the Android marketplace I founded, edit a listing workflow and try a SQL challenge.">
+<meta property="og:description" content="Explore GOM, listing automation and Call of Debug, a 2.5D debugging board game in development.">
 <meta property="og:url" content="https://justanotherpips.github.io/">
 <link rel="canonical" href="https://justanotherpips.github.io/">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
@@ -27,28 +27,27 @@
 <header>
  <div class="progress" aria-hidden="true"></div>
  <nav class="wrap" aria-label="Main">
-  <a class="logo" href="#top" aria-label="Matthew Tejano, home"><img src="mark.svg" width="61" height="36" alt=""></a>
+  <a class="logo" href="#top" aria-label="Matthew Rod Tejano, home"><img src="mark.svg" width="74" height="36" alt=""></a>
   <div class="navlinks">
    <a href="#work">Work</a><a href="#about">About</a><a href="Matthew_Rod_Tejano_Resume.pdf">Résumé <svg aria-hidden="true"><use href="#out"/></svg></a>
-   <a class="talk" href="#contact">Get in touch <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+   <a class="talk" href="#contact">Contact</a>
   </div>
  </nav>
 </header>
 <main>
 <section class="hero wrap" aria-labelledby="name">
  <div class="intro">
-  <p class="availability"><span></span>Open to part-time remote work</p>
+  <p class="availability"><span></span>Part-time remote &amp; freelance</p>
   <h1 id="name">Matthew Rod<br><em>Tejano</em></h1>
   <p class="role">AI Automation &amp; Full-Stack Developer</p>
-  <p class="pitch">I founded <a href="#marketplace">GOM</a>, a marketplace for Filipino gamers. I develop its web and Android apps and build tools to keep listing updates consistent.</p>
+  <p class="pitch">I build web and Android apps and automate repetitive work. I’m also the founder of <a href="#marketplace">GOM</a>, a marketplace for Filipino gamers that I run day to day.</p>
   <div class="actions">
-   <a class="button" href="#work">Explore my work <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-   <a href="https://www.linkedin.com/in/matthew-rod-m-tejano-755a6022a/"><svg aria-hidden="true"><use href="#li"/></svg>LinkedIn</a>
+   <a class="button" href="#work">Explore my work</a>
+   <a href="mailto:matthewtejano242@gmail.com"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>Email me</a>
    <a href="https://github.com/JustAnotherPips"><svg aria-hidden="true"><use href="#git"/></svg>GitHub</a>
   </div>
  </div>
  <figure class="gallery" aria-label="GOM Android screenshots">
-  <div class="paper" aria-hidden="true"><i></i><i></i></div>
   <div class="devices">
    <button class="phone" data-title="Marketplace" data-position="center" aria-label="Enlarge Marketplace screenshot"><img src="marketplace.webp" alt="Featured listings and browsing by game in GOM for Android" width="674" height="1536" draggable="false"></button>
    <button class="phone" data-title="Create a listing" data-position="right" aria-label="Show Create a listing screenshot"><img src="create-listing.webp" alt="Account details on the listing form in GOM for Android" width="674" height="1536" draggable="false"></button>
@@ -57,96 +56,147 @@
   <figcaption><div class="pager"><button data-shift="-1" aria-label="Previous app screen"><svg aria-hidden="true"><use href="#arrow"/></svg></button><span aria-live="polite" aria-atomic="true"><b>GOM Android</b><span class="slash">/</span><span data-caption>Marketplace</span></span><button data-shift="1" aria-label="Next app screen"><svg aria-hidden="true"><use href="#arrow"/></svg></button></div></figcaption>
  </figure>
 </section>
-<div class="wrap" id="work">
+<div class="wrap" id="work" tabindex="-1">
  <div class="work-title"><h2>Selected work</h2>
- <nav class="index" aria-label="Projects"><a href="#drafts">Automation</a><a href="#marketplace">Web &amp; mobile</a><a href="#game">Testing</a></nav></div>
- <article class="project" id="drafts">
-  <div class="copy">
-   <p class="over"><span>01</span> Workflow automation</p>
-   <h3>One listing, <em>two drafts</em></h3>
-   <p>A seller drops the price of an item. How do you keep the old price from appearing on Facebook or Discord?</p>
-   <p>I built a prototype that uses a local AI model to draft captions for review. This JavaScript demo handles the details that must stay exact. Change a price to update both drafts, or mark the item sold to remove both offers.</p>
-   <a class="link" href="https://github.com/JustAnotherPips/JustAnotherPips/tree/main/listing-drafts"><svg aria-hidden="true"><use href="#git"/></svg>View code and five tests <svg aria-hidden="true"><use href="#out"/></svg></a>
-  </div>
-  <div class="editor surface" aria-label="Interactive draft sample">
-   <div class="paneltop"><h4>Try the workflow</h4><button class="minor" type="reset" form="listing">Reset</button></div>
-   <p>Edit the sample listing to see both captions update.</p>
-   <form id="listing" novalidate>
-  <label>Item name<input id="item" maxlength="70" value="Gaming headset" autocomplete="off"></label>
-  <div class="fields"><label>Price in PHP<input type="number" inputmode="numeric" min="1" max="9999999" step="1" value="2450" id="price"></label>
-  <fieldset><legend>Status</legend><label><input type="radio" name="state" value="available" checked> Available</label><label><input type="radio" name="state" value="sold"> Sold</label></fieldset></div>
- </form>
- <div aria-live="polite">
-  <p id="invalid" role="alert" hidden></p>
-  <div id="results"><section><strong>Facebook draft</strong><p id="fb"></p></section><section><strong>Discord draft</strong><p id="dc"></p></section></div>
- </div>
-
-   <p class="note">This demo uses fixed templates. Your edits stay in this browser.</p>
-  </div>
- </article>
+ <nav class="index" aria-label="Projects"><a href="#marketplace">Web &amp; mobile</a><a href="#drafts">Automation</a><a href="#game">Thesis game</a></nav></div>
  <article class="project gom" id="marketplace">
   <div class="copy">
-   <p class="over"><span>02</span> Web &amp; mobile</p>
-   <h3>Gamers Official Marketing</h3>
-   <p>I took GOM from a website to an Android release. Buyers can browse by game and message sellers without leaving the marketplace.</p>
-   <p>I manage the backend and test releases in a browser and on an Android phone. If an upload fails, I check the API response, reproduce the issue and retest the fix.</p>
+   <p class="over"><span>01</span> Web &amp; Android</p>
+   <h3>GOM <em>Marketplace</em></h3>
+   <p>I founded Gamers Official Marketing so Filipino gamers could browse listings and talk directly to sellers. I run the marketplace, maintain its backend and brought it from the web to Android.</p>
+   <p>Before a release, I test the same tasks a seller would do on a phone, from adding screenshots to answering a buyer’s message.</p>
    <div class="links"><a class="link" href="https://gamersofficialmarketing.online/">Visit GOM <svg aria-hidden="true"><use href="#out"/></svg></a><a class="link" href="https://gamersofficialmarketing.online/download">Android release <svg aria-hidden="true"><use href="#out"/></svg></a></div>
+   <details class="field-note">
+    <summary>Release notes <span>When the download was one version behind</span></summary>
+    <p>Build 9 passed on my Redmi A5, but the public link still served Build 7 from a cache. That meant someone using the official link could install the old app.</p>
+    <p>After the cache was cleared, downloads from Manila and Hong Kong matched the signed Build 9 file. I installed the public download on my phone to check the last step myself.</p>
+   </details>
    <p class="stack">React Native · Expo · Node.js · Express · PostgreSQL</p>
   </div>
   <div class="walk">
    <div class="detail-phone"><button data-modal="viewer" aria-label="Enlarge selected app screen"><img id="detail-img" width="674" height="1536" alt="GOM marketplace" src="marketplace.webp"></button></div>
    <div class="walk-copy"><h4>Inside the app</h4>
-   <button data-show="0" aria-pressed="true">Find a listing<svg aria-hidden="true"><use href="#arrow"/></svg></button><p>Buyers can compare listings for a game by rank and price before opening the details.</p>
-   <button data-show="1" aria-pressed="false">Sell an account<svg aria-hidden="true"><use href="#arrow"/></svg></button><p>Sellers add their account details, attach screenshots and review the listing before submitting it.</p>
-   <button data-show="2" aria-pressed="false">Check a guide<svg aria-hidden="true"><use href="#arrow"/></svg></button><p>The Safety Center groups account protection tips by game so buyers can check them before a trade.</p>
+   <button data-show="0" aria-pressed="true">Find a listing<svg aria-hidden="true"><use href="#arrow"/></svg></button><p>Compare listings by game, rank and price.</p>
+   <button data-show="1" aria-pressed="false">Sell an account<svg aria-hidden="true"><use href="#arrow"/></svg></button><p>Add account details, attach screenshots and review before posting.</p>
+   <button data-show="2" aria-pressed="false">Check a guide<svg aria-hidden="true"><use href="#arrow"/></svg></button><p>Read game-specific advice in the Safety Center before a trade.</p>
    </div>
   </div>
  </article>
- <article class="project" id="game">
+ <article class="project" id="drafts">
   <div class="copy">
-   <p class="over"><span>03</span> Performance testing</p>
-   <h3>Call of Debug</h3>
-   <p>In our multiplayer thesis game, two to four players take turns fixing code. A slow C# submission keeps everyone waiting.</p>
-   <p>We ran the same code with and without a 60 FPS limit in Unity. With the limit, median C# runner time fell from 1,027 ms to 556 ms in a local two-player test.</p>
-   <button class="link" data-modal="game-demo">Try a sample SQL challenge <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+   <p class="over"><span>02</span> Workflow automation</p>
+   <h3>One listing, <em>two drafts</em></h3>
+   <p>Writing two captions for the same listing is an easy way to leave an old price in one of them. I use one price and one availability setting to generate both drafts.</p>
+   <p>Try changing ₱2,450 to ₱1,950. Choose <strong>Sold</strong> to replace both drafts with sold notices. Nothing gets posted or taken down.</p>
+   <a class="link" href="https://github.com/JustAnotherPips/JustAnotherPips/tree/main/listing-drafts"><svg aria-hidden="true"><use href="#git"/></svg>View code and five tests <svg aria-hidden="true"><use href="#out"/></svg></a>
+   <details class="field-note prototype" id="post-desk">
+    <summary>GOM Post Desk · Prototype <span>From a local AI draft to a human edit</span></summary>
+    <p>I built a separate prototype that runs a language model locally. For this test, I asked it to invite players to browse by game and ask sellers a question.</p>
+    <figure><img src="post-desk.png" loading="lazy" alt="Post Desk shows this local AI draft pending review. Browse GOM listings by game. Ask sellers a question. Invite discussion.">
+     <figcaption>Actual prototype output from a sample brief. No customer data.</figcaption></figure>
+    <p>“Invite discussion” reads like an instruction to the writer. I’d replace it with a step a buyer can take.</p>
+    <blockquote>Find your game on GOM, open a listing and tap Chat Seller to ask what’s included.</blockquote>
+    <p class="review-label">Suggested edit for review · Unpublished</p>
+   </details>
+  </div>
+  <section class="editor surface" aria-labelledby="try-title">
+   <div class="paneltop"><h4 id="try-title">Try the workflow</h4><button class="minor" type="reset" form="listing">Reset</button></div>
+   <p>This demo uses fixed templates. Your edits stay in this browser. No AI model runs here.</p>
+   <form id="listing" novalidate>
+  <label>Item name<input id="item" maxlength="70" value="Gaming headset" autocomplete="off"></label>
+  <div class="fields"><label>Price in PHP<input type="number" inputmode="numeric" min="1" max="9999999" step="1" value="2450" id="price"></label>
+  <fieldset><legend>Status</legend><label><input type="radio" name="state" value="available" checked> Available</label><label><input type="radio" name="state" value="sold"> Sold</label></fieldset></div>
+ </form>
+ <div>
+  <p id="invalid" role="alert" hidden></p>
+  <span class="visually-hidden" role="status" id="draft-status"></span>
+  <div id="results"><section><strong>Facebook draft</strong><p id="fb"></p></section><section><strong>Discord draft</strong><p id="dc"></p></section></div>
+ </div>
+
+  </section>
+ </article>
+ <article class="project" id="game" aria-labelledby="game-heading">
+  <div class="copy">
+   <p class="over"><span>03</span> Thesis game · In development</p>
+   <h3 id="game-heading">Call of <em>Debug</em></h3>
+   <p>I’m the <strong>main developer</strong> of our Computer Science thesis game at STI College Bacoor. In this 2.5D turn-based board game, 2–4 players compete online to reach the end of a 75-tile board.</p>
+   <p>I set up the project repository, connected the Unity client to the multiplayer backend with SignalR and built the lobby code system. A host creates a room and shares its code so other players can join.</p>
+   <p>On a challenge tile, players fix faulty code in an embedded editor and run it. The game checks the output against test cases and shows errors and feedback. Fix the bug before time runs out to keep the tile.</p>
    <p class="stack">Unity · C# · ASP.NET Core · SignalR · PostgreSQL</p>
   </div>
+  <figure class="turn-example surface">
+   <img src="turn.svg" alt="" width="480" height="220">
+   <figcaption>
+    <p class="turn-label">Illustrated turn · SQL</p>
+    <h4>Can you keep tile 7?</h4>
+    <p>You roll a two from tile 5. The query on tile 7 skips a player with exactly 80 points. Edit the query, run it and check the result.</p>
+    <button class="button" data-modal="game-demo" aria-haspopup="dialog">Open SQL editor</button>
+    <p class="demo-limit">Simplified browser exercise with sample scores.</p>
+   </figcaption>
+  </figure>
+  <details class="history">
+   <summary>Earlier playtest results · C# code checks</summary>
+   <div class="study">
+    <div>
+     <h4>What changed with a frame limit?</h4>
+     <p>During development, I flagged a delay after submitting a fix. An earlier local test compared the same C# challenge with Unity running uncapped and with a 60 FPS limit.</p>
+     <p>Median time in the code runner fell from 1,027 ms to 556 ms in that test. Code checks feel fast in my recent playtests. The numbers here come from the earlier test.</p>
+    </div>
   <figure class="perf surface">
-   <h4>C# runner time</h4>
+   <h4>Historical C# runner times</h4>
    <div class="segment" role="group" aria-label="Compare test results">
     <button aria-pressed="true">Median</button><button aria-pressed="false">Run 1</button><button aria-pressed="false">Run 2</button><button aria-pressed="false">Run 3</button>
    </div>
    <div aria-live="polite" aria-atomic="true">
     <p class="metric"><strong id="reduction">46%</strong> less time</p>
+    <p id="comparison">Median of three runs per setting</p>
     <div class="barlabel">Uncapped <strong id="before">1,027 ms</strong></div><div class="bar"><div></div></div>
     <div class="barlabel">60 FPS limit <strong id="after">556 ms</strong></div><div class="bar improved"><div></div></div>
    </div>
-   <figcaption>Three runs per setting on the same machine. These timings cover the code runner only.</figcaption>
-   <details><summary>See all six timings</summary>
-   <table><thead><tr><th>Setting</th><th>Run 1</th><th>Run 2</th><th>Run 3</th></tr></thead>
+   <figcaption>One PC, two local players, three runs per setting. These timings cover the C# runner only.</figcaption>
+   <details id="method"><summary>Method and all six timings</summary>
+   <p>Two game clients ran on one PC. Each setting used the same question, test cases and sequence of submissions, two incorrect and one correct.</p>
+   <table><caption>Runner time in milliseconds</caption><thead><tr><th>Setting</th><th>Run 1</th><th>Run 2</th><th>Run 3</th></tr></thead>
    <tbody><tr><td>Uncapped</td><td>1,027</td><td>722</td><td>1,128</td></tr>
    <tr><td>60 FPS</td><td>556</td><td>396</td><td>644</td></tr></tbody></table>
-   <p>Times in milliseconds. Both settings used the same code and test cases.</p></details>
+   <p>The median is the middle value after sorting each row. The timer included compilation, test execution and cleanup. It excluded network and grading time.</p></details>
   </figure>
+   </div>
+  </details>
  </article>
 </div>
 <section id="about" class="wrap bio">
  <h2>About me</h2>
  <div>
-  <p>I study computer science at STI College Bacoor. Alongside development, I review GOM listings, plan Facebook content and keep transaction records. That day-to-day work is where I find tasks worth automating.</p>
-  <p>I’m based in the Philippines and available for part-time remote work in automation, software development, QA and digital operations.</p>
+  <p>I’m a third-year Computer Science student at STI College Bacoor in the Philippines. At GOM, I spend part of my day reviewing listings, planning Facebook posts and keeping transaction records.</p>
+  <p>That’s where I find tasks worth automating. When I have to enter the same price twice, I start thinking about how to make one update enough.</p>
   <a class="link" href="Matthew_Rod_Tejano_Resume.pdf">View my one-page résumé <svg aria-hidden="true"><use href="#out"/></svg></a>
  </div>
 </section>
 <section class="contact wrap" id="contact" aria-labelledby="contact-heading">
- <div><h2 id="contact-heading">Let’s work <em>together.</em></h2>
- <p>Send me a workflow you want to automate or a feature you need help building.</p></div>
- <a class="button" href="https://www.linkedin.com/in/matthew-rod-m-tejano-755a6022a/">Message on LinkedIn <svg aria-hidden="true"><use href="#out"/></svg></a>
+ <div><h2 id="contact-heading">What are you<br><em>working on?</em></h2>
+ <p>Tell me about a task you do by hand, a feature you need or a bug you can’t pin down. I’m available for part-time remote work and freelance projects.</p></div>
+ <div class="reach">
+  <a class="email" href="mailto:matthewtejano242@gmail.com">matthewtejano242@gmail.com</a>
+  <div class="links"><button type="button" class="minor" id="copy-email">Copy email</button>
+   <a class="link" href="https://www.linkedin.com/in/matthew-rod-m-tejano-755a6022a/">LinkedIn <svg aria-hidden="true"><use href="#out"/></svg></a>
+   <a class="link" href="Matthew_Rod_Tejano_Resume.pdf" download>Download résumé</a>
+  </div>
+  <span id="copy-status" role="status"></span>
+ </div>
 </section>
 </main>
 <footer class="wrap">
- <a class="logo" href="#top" aria-label="Back to top"><img src="mark.svg" width="45" height="30" alt="">Matthew Rod Tejano</a>
- <span>Philippines <time id="local"></time></span>
+ <a class="logo" href="#top"><img src="mark.svg" width="74" height="36" alt="">Matthew Rod Tejano</a>
+ <span class="clock">
+  <svg class="cat" aria-hidden="true" viewBox="0 0 42 32" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+   <g class="day"><path d="M12 27C6 22 11 15 15 12Q13 10 14 3L19 7Q22 6 25 7L30 3L29 11Q29 14 25 16L27 26Q30 26 30 28H13C8 28 3 28 3 24Q3 21 6 21"/>
+   <path d="M16 27L18 20M22 20L23 27M18 11v.7M25 11v.7M21 13h1M12 13l4 1M28 14l4-1"/></g>
+   <g class="night"><path d="M7 24C1 16 11 7 23 9Q34 10 37 21C39 29 26 29 16 28C10 28 9 24 14 24H25Q31 24 30 20M8 23Q5 22 5 19L4 13L10 16L15 15L19 12L20 20L18 23"/>
+   <path d="M8 20q1 1 2 0M14 20q1 1 2 0M11.5 22h1M21 18q4-4 8-1"/></g>
+  </svg>
+  Philippines <time id="local"></time>
+ </span>
  <div><a href="https://github.com/JustAnotherPips">GitHub <svg aria-hidden="true"><use href="#out"/></svg></a><a href="https://www.linkedin.com/in/matthew-rod-m-tejano-755a6022a/">LinkedIn <svg aria-hidden="true"><use href="#out"/></svg></a><a href="#top" aria-label="Back to top"><svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
 </footer>
 </div>
@@ -159,14 +209,22 @@
 </dialog>
 <dialog id="game-demo" aria-labelledby="sql-title"><div class="inner">
  <button class="close" aria-label="Close challenge">×</button>
- <p class="type">Sample SQL challenge</p><h2 id="sql-title">Who makes the cut?</h2>
- <p>Players qualify with at least 80 points. The original query skips anyone with exactly 80. Pick the correct operator.</p>
- <pre><code>SELECT player FROM scores
-WHERE points <mark id="op">&gt;</mark> 80;</code></pre>
- <div id="choices" role="group" aria-label="SQL comparison operator"><button aria-pressed="true">&gt;</button><button aria-pressed="false">&gt;=</button><button aria-pressed="false">=</button><button aria-pressed="false">&lt;=</button></div>
- <table><thead><tr><th>Player</th><th>Points</th><th>Query result</th></tr></thead>
- <tbody><tr><td>Kai</td><td>79</td><td></td></tr><tr><td>Bea</td><td>80</td><td></td></tr><tr><td>Sam</td><td>91</td><td></td></tr></tbody></table>
- <p id="feedback" aria-live="polite"></p>
- <div class="bottom"><button class="minor" id="retry">Reset challenge</button><button class="minor" data-close>Done</button></div>
+ <p class="type">Tile 7 · SQL exercise</p><h2 id="sql-title">Who makes the cut?</h2>
+ <p id="sql-task">Return the names of all players with <strong>at least 80 points</strong>. Fix the query and run it again.</p>
+ <div class="sql-editor">
+  <div class="editor-heading"><label for="query">SQL editor</label><button id="retry" type="button">Reset code</button></div>
+  <textarea id="query" rows="3" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" maxlength="500" aria-describedby="sql-task sql-limit">SELECT player
+FROM scores
+WHERE points &gt; 80;</textarea>
+ </div>
+ <div class="sql-actions">
+  <button type="button" class="button" id="run-query" aria-keyshortcuts="Control+Enter Meta+Enter">Run &amp; check</button>
+  <span id="query-state">Starter query</span>
+ </div>
+ <p id="feedback" role="status" aria-atomic="true"></p>
+ <table aria-label="Sample scores and query results"><thead><tr><th scope="col">Player</th><th scope="col">Points</th><th scope="col">Query result</th></tr></thead>
+ <tbody><tr><th scope="row">Kai</th><td>79</td><td></td></tr><tr><th scope="row">Bea</th><td>80</td><td></td></tr><tr><th scope="row">Sam</th><td>91</td><td></td></tr></tbody></table>
+ <p id="sql-limit" class="sample-note">This browser demo checks one SELECT query with a single whole-number comparison on points. It uses JavaScript and sample rows. The game runs your code in the selected language.</p>
+ <button class="minor" data-close>Done</button>
  </div></dialog>
 </body></html>

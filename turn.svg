@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 220" width="480" height="220">
+  <title>Illustrated example of rolling two from tile five to tile seven</title>
+  <defs>
+    <linearGradient id="jade" x2=".85" y2="1"><stop stop-color="#499a82"/><stop offset="1" stop-color="#23715f"/></linearGradient>
+    <linearGradient id="ivory" x2=".4" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e1eaf4"/></linearGradient>
+    <linearGradient id="piece"><stop stop-color="#0d243d"/><stop offset=".44" stop-color="#315b86"/><stop offset="1" stop-color="#0b1d35"/></linearGradient>
+    <filter id="soft" x="-25%" y="-40%" width="150%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+    <g id="tile" stroke-linejoin="round" stroke-width="1.25">
+      <path d="M-71 0v12q0 3 5 6l59 30q7 4 14 0l59-30q5-3 5-6V0Z" fill="currentColor" stroke="currentColor"/>
+      <path d="M0 35v15q4 0 7-2l59-30q5-3 5-6V0Z" fill="#162c4a" opacity=".17"/>
+      <path d="M-67-4-7-35q7-3 14 0L67-4q9 4 0 8L7 35q-7 3-14 0L-67 4q-9-4 0-8Z" stroke="currentColor"/>
+      <path d="M-64 2-7 31q7 4 14 0L64 2" fill="none" stroke="white" opacity=".6"/>
+    </g>
+  </defs>
+  <path d="M21 168 255 49 339 92 105 211Z" filter="url(#soft)" fill="#17334b" opacity=".15"/>
+  <use href="#tile" x="100" y="153" color="#a4b8cc" fill="url(#ivory)"/>
+  <use href="#tile" x="179" y="112" color="#c89248" fill="#f7d79c"/>
+  <use href="#tile" x="258" y="71" color="#185948" fill="url(#jade)"/>
+  <g font-family="Georgia,serif" font-weight="bold" font-size="36" text-anchor="middle" fill="#193655">
+    <text transform="translate(100 153) scale(1 .83)" y="11">5</text>
+    <text transform="translate(179 112) scale(1 .83)" y="11">6</text>
+    <text transform="translate(236 78) scale(1 .83)" fill="white" y="11">7</text>
+  </g>
+  <path d="M69 126Q67 43 196 51" stroke="#55718f" stroke-width="2" stroke-linecap="round" fill="none" stroke-dasharray="3 7"/>
+  <path d="m189 44 10 7-11 5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#55718f" stroke-width="2"/>
+  <g transform="translate(273 67)">
+    <ellipse rx="28" ry="10" cy="4" fill="#0c342d" opacity=".36"/>
+    <path d="M-22-4v5a22 8 0 0 0 44 0v-5" fill="#102440"/>
+    <ellipse rx="22" ry="8" cy="-4" fill="url(#piece)" stroke="#7190aa"/>
+    <path d="M-14-6Q-7-10-8-23H8Q7-10 14-6Q0 0-14-6Z" fill="url(#piece)"/>
+    <path d="M-9-18q9 4 18 0" fill="none" stroke="#fac684" stroke-width="3" stroke-linecap="round"/>
+    <path d="M-16-35-17-53-6-45Q0-47 6-45L17-53 16-35Q21-19 0-19Q-21-19-16-35Z" fill="url(#piece)" stroke="#142c48" stroke-linejoin="round" stroke-width="2"/>
+    <path d="M-7-34v2m14-2v2m-8 3h2" stroke="#fff9e9" stroke-width="2.8" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(384 143)">
+    <ellipse cy="40" rx="54" ry="13" fill="#142c48" filter="url(#soft)" opacity=".19"/>
+    <g stroke="#8ba4bd" stroke-linejoin="round" stroke-width="1.25">
+      <path d="M-43-15V19Q-43 24-39 26L-6 43Q0 46 6 43L39 26Q43 24 43 19V-15Z" fill="#dce7f1"/>
+      <path d="M0 5V44Q2 45 6 43L39 26Q43 24 43 19V-15Z" fill="#b5cbe1"/>
+      <path d="M-39-22-6-39Q0-42 6-39L39-22Q47-18 39-13L6 4Q0 7-6 4L-39-13Q-47-18-39-22Z" fill="url(#ivory)"/>
+    </g>
+    <g fill="#943f23"><ellipse cx="-17" cy="-18" rx="6.3" ry="3.8"/><ellipse cx="17" cy="-18" rx="6.3" ry="3.8"/></g>
+    <g fill="#254468" transform="matrix(1 .5 0 1 0 0)">
+      <circle cx="-33" cy="12" r="4"/><circle cx="-12" cy="12" r="4"/>
+      <circle cx="-33" cy="31" r="4"/><circle cx="-12" cy="31" r="4"/>
+    </g>
+    <ellipse cx="22" cy="14" rx="5" ry="6" fill="#254468"/>
+  </g>
+</svg>
