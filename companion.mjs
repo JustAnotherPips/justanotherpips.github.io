@@ -10,6 +10,8 @@ const treat = bubble.querySelector('[data-treat]');
 const logo = document.querySelector('header .logo');
 const nav = document.querySelector('header .navlinks');
 const bar = document.querySelector('header');
+const desk = document.querySelector('.task-perch');
+const request = document.getElementById('task-request');
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const replies = [
   ['alert', 'Mrrp? You found me.'],
@@ -32,7 +34,10 @@ function pose(name, bounce = false) {
   ], {duration:320,easing:'ease-out'});
 }
 function settle() {
-  if (bubble.hidden && !grab) pose(placed ? 'alert' : !following ? 'sleep' : moving ? 'walk' : atEnd ? 'laptop' : 'alert');
+  if (!bubble.hidden || grab) return;
+  if (placed) return pose('alert');
+  if (atDesk) return pose(deskPose);
+  pose(!following ? 'sleep' : moving ? 'walk' : 'alert');
 }
 function dismiss() {
   clearTimeout(closeTimer);
@@ -45,7 +50,24 @@ const edges = [
   ...['marketplace','drafts','game','about'].map(id => [document.getElementById(id),'bottom']),
   [document.querySelector('footer'),'top']
 ];
-let previousX = null, atEnd = false;
+let previousX = null, atDesk = false, deskPose = 'sleep', idleTimer, sleepTimer;
+
+// React to activity only. The cat never reads the visitor's text.
+function workAlongside(event) {
+  if (resting || grab || !event.target.matches('input:not([hidden]),textarea,select')) return;
+  clearTimeout(idleTimer);
+  clearTimeout(sleepTimer);
+  if (event.type === 'input') {
+    placed = null;
+    deskPose = 'laptop';
+    idleTimer = setTimeout(() => { deskPose = 'alert'; settle(); }, 2400);
+  } else deskPose = 'alert';
+  sleepTimer = setTimeout(() => { deskPose = 'sleep'; settle(); }, 9500);
+  queuePosition();
+}
+request.addEventListener('focusin', workAlongside);
+request.addEventListener('input', workAlongside);
+request.addEventListener('focusout', queuePosition);
 
 // Each rule has a visible travel interval. Between rules, use the outside
 // margin on large screens and the clear space beside the logo on small ones.
@@ -57,6 +79,20 @@ function route(y, width, height, line) {
   const startSize = narrow ? 54 : 64;
   const first = {x:line.right - startSize - 5, base:line.top + 1, size:startSize};
   if (calm.matches || resting || y <= 3 || height < 245) return first;
+
+  const perch = desk.getBoundingClientRect();
+  const visibleBottom = window.visualViewport?.height || height;
+  if (perch.top >= bar.offsetHeight + 3 && perch.bottom <= visibleBottom) {
+    const size = narrow ? 64 : 80;
+    return {desk:true,x:perch.left + (perch.width-size)/2,base:perch.bottom,size};
+  }
+  // When the keyboard leaves too little room, use the safe navigation gap.
+  const editing = request.contains(document.activeElement);
+  const formBox = request.getBoundingClientRect();
+  if ((narrow && perch.top < bar.offsetHeight + 3) ||
+      (editing && formBox.bottom > bar.offsetHeight && formBox.top < visibleBottom)) {
+    return {desk:true,header:true,fraction:.5};
+  }
 
   const size = narrow ? 38 : Math.min(60, Math.floor(line.left - 4));
   const pad = Math.min(21, (line.left - size) / 2);
@@ -120,7 +156,9 @@ function position() {
   const pos = route(y,width,height,line);
   following = !resting && !calm.matches && (pos.header || Math.abs(pos.base-line.top-1) > 1 ||
     Math.abs(pos.x - line.right + pos.size + 5) > 1);
-  atEnd = following && y + height >= document.documentElement.scrollHeight - 3;
+  const arrived = !atDesk && pos.desk;
+  atDesk = Boolean(pos.desk);
+  dock.classList.toggle('at-desk', atDesk);
   // Keep the navigation stable when switching between two dividers.
   document.body.classList.toggle('cat-room', width < 930 && !calm.matches && !resting);
   let {x,base,size} = pos;
@@ -142,6 +180,11 @@ function position() {
   previousY = y;
   previousX = x;
   settle();
+  if (arrived && !dock.hidden && !calm.matches && cat.animate) {
+    hop?.cancel();
+    hop = cat.animate([{opacity:0,transform:'translateY(3px)'},{opacity:1,transform:'none'}],
+      {duration:220,easing:'ease-out'});
+  }
   dock.hidden = false;
   pet.tabIndex = base <= bar.offsetHeight || base-size >= height ? -1 : 0;
 }
@@ -175,7 +218,7 @@ function drop() {
   // Avoid parking on top of navigation, links or demo controls.
   const {width, height} = bounds();
   const {x,top,size} = placed;
-  const targets = [...document.querySelectorAll('a,button,summary,input,textarea')].filter(el =>
+  const targets = [...document.querySelectorAll('a,button,summary,input,textarea,select,label,form small')].filter(el =>
     !dock.contains(el) && !el.hidden).map(el => el.getBoundingClientRect()).filter(rect =>
     rect.width && rect.height && rect.bottom > 0 && rect.top < height);
   const clear = (a,b) => a>=4 && b>=bar.offsetHeight+4 &&
@@ -351,6 +394,7 @@ dock.addEventListener('focusout', event => {
 });
 document.addEventListener('pointerdown', event => { if (!dock.contains(event.target)) dismiss(); });
 for (const event of ['load','scroll','resize']) window.addEventListener(event, queuePosition, {passive:true});
+window.visualViewport?.addEventListener('resize', queuePosition, {passive:true});
 calm.addEventListener('change', () => { hop?.cancel(); placed = null; dismiss(); queuePosition(); });
 if ('ResizeObserver' in window) new ResizeObserver(queuePosition).observe(document.body);
 position();

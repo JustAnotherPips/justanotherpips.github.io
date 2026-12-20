@@ -218,28 +218,8 @@ function tick() { byId('local').textContent = clock.format(new Date()); }
 tick();
 setInterval(tick, 30000);
 
-// Only a deliberate inquiry changes the contact prompt. No information is sent here.
 const email = document.querySelector('.email');
-const heading = byId('contact-heading');
-const lead = heading.querySelector('span');
-const promptEnd = heading.querySelector('em');
-const promptCopy = heading.nextElementSibling;
-const address = email.getAttribute('href');
-const topics = {
-  general: [lead.textContent, promptEnd.textContent, promptCopy.textContent, ''],
-  app: ['What should your', 'app do?', 'Tell me who will use it and the first thing they should be able to do. If you already have a website or app, you can include a link.', 'Web or Android app'],
-  workflow: ['Which task takes', 'too much time?', 'Tell me what starts the task, which tools you use and what you copy or check by hand. A made-up example is fine.', 'Workflow automation'],
-  bug: ['What went', 'wrong?', 'Tell me what you tried, what you expected and what happened instead. Mention the device or browser where you saw it.', 'Testing and debugging']
-};
-for (const link of all('a[href="#contact"]')) {
-  link.addEventListener('click', () => {
-    const [start, end, body, subject] = topics[link.dataset.topic || 'general'];
-    lead.textContent = start;
-    promptEnd.textContent = end;
-    promptCopy.textContent = body;
-    email.href = subject ? address + '?subject=' + encodeURIComponent(subject) : address;
-  });
-}
+byId('copy-email').hidden = false;
 let copyTimer;
 byId('copy-email').addEventListener('click', async () => {
   const status = byId('copy-status');

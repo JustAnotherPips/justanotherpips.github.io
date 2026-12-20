@@ -559,3 +559,91 @@ header .logo img{width:45px}
 @media (max-width:750px){.hero{padding-bottom:77px}}
 @media(min-width:930px){.project,.bio{padding-bottom:82px}.hero{padding-bottom:80px}}
 @media (prefers-reduced-motion:reduce){.cat[data-pose=walk]{animation:none}}
+
+/* A shared desk edge leaves the center clear for the tabby. */
+.contact{
+ display:grid;grid-template-columns:minmax(0,1fr) 112px minmax(0,1fr);
+ grid-template-rows:auto auto;gap:0;align-items:stretch;align-content:center;
+ padding:clamp(50px,6.2vw,90px) 0
+}
+.contact .task-intro{grid-area:1/1/2/2;align-self:end;padding:0 12px 26px 0}
+.contact h2{font-size:clamp(2.3rem,4.2vw,3.7rem);letter-spacing:-.045em}
+.task-intro p{max-width:28em;margin-top:17px;text-wrap:pretty}
+.task-perch{grid-area:1/2/2/3;align-self:end;justify-self:center;width:100%;height:80px}
+.contact .reach{grid-area:2/1/3/3;border-top:1px solid var(--rule);padding-top:20px;align-self:start;margin-right:12px}
+.contact .email{font-size:clamp(1.15rem,1.86vw,1.48rem)}
+.contact .links{margin:0}
+#task-request{grid-area:1/3/3/4;align-self:center;min-width:0}
+#task-request fieldset{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px;
+ padding:0;margin:0;border:none;min-width:0
+}
+#task-request label{display:block;font-size:.9rem;font-weight:700;letter-spacing:-.015em}
+#task-request label span{font-weight:400;color:var(--muted)}
+#task-request :is(input,select,textarea){
+ display:block;width:100%;margin-top:7px;border:1px solid #92aaa5;
+ border-radius:5px;padding:10px 12px;color:var(--ink);background:var(--surface);
+ font:400 1rem/1.5 Inter,Arial,sans-serif;min-height:48px;scroll-margin-block:18px;
+ transition:border-color .18s,box-shadow .18s
+}
+#task-request :is(input,select,textarea):focus{
+ outline:2px solid transparent;border-color:var(--blue);box-shadow:0 0 0 3px #17605e29
+}
+#task-request select{padding-inline:9px}
+#task-request textarea{resize:vertical;min-height:114px}
+#task-request textarea::placeholder,#task-request select:invalid{color:#5d7376;opacity:1}
+#task-request small{color:var(--muted);font-size:.81rem;line-height:1.5}
+.task-body,#task-safety,.task-actions{grid-column:1/-1}
+#task-safety{margin-top:-12px}
+.task-actions{display:flex;gap:12px 18px;align-items:center;flex-wrap:wrap}
+.task-actions .button{display:inline-flex;align-items:center;justify-content:center;min-width:150px;padding-block:13px}
+.task-actions .button:disabled{cursor:wait;opacity:.75;transform:none}
+.task-actions .button:hover svg{transform:translateX(3px)}
+#task-status{margin:0;color:var(--blue);font:400 1.6rem/1.4 var(--head);text-wrap:pretty}
+#task-status:focus{outline:0}
+#task-status.error{font:400 .96rem/1.55 Inter,sans-serif;color:#8a3720;margin-top:14px}
+#task-request[aria-busy] .task-result{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+#task-again{margin-top:12px}
+@media(min-width:930px){
+ .contact{min-height:min(900px,calc(100svh - 180px));scroll-margin-top:-7px}
+ #task-request{min-height:440px;display:grid;align-content:center}
+}
+@media(max-width:1090px){
+ .contact{grid-template-columns:minmax(0,1fr) 92px minmax(0,1fr)}
+ #task-request fieldset{gap:18px 12px}
+ #task-request select{font-size:.94rem}
+ .contact .task-intro{padding-right:0}
+ .task-actions{gap:9px 14px}
+ .task-actions .button{min-width:134px;padding-inline:15px}
+}
+@media(max-width:929px){
+ .contact{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;gap:0;max-width:565px}
+ .contact .task-intro,.contact .reach,.task-perch,#task-request{grid-area:auto}
+ .contact .task-intro{padding:0}
+ .contact .task-intro p{max-width:100%;margin-top:12px}
+ .contact h2{font-size:clamp(2.1rem,7.7vw,2.75rem)}
+ .contact h2 br{display:none}
+ .contact h2 span:after{content:' '}
+ .task-perch{height:66px;border-bottom:1px solid var(--rule);margin:3px 0 25px}
+ .contact .reach{border:0;margin:24px 0 0;padding-top:15px;border-top:1px solid var(--rule)}
+ .contact .email{font-size:clamp(1.02rem,5.1vw,1.28rem)}
+ #task-request select{font-size:1rem}
+}
+@media(max-width:510px){
+ .contact{padding:36px 0 68px}
+ #task-request fieldset{grid-template-columns:minmax(0,1fr);gap:15px}
+ #task-safety{margin-top:-7px}
+ .task-actions{align-items:stretch;flex-direction:column;text-align:center;gap:8px}
+ .task-actions .button{width:100%}
+}
+@media print{#task-request,.task-perch,#copy-email{display:none}.contact{display:block}.contact .reach{margin-top:12px}}
+
+/* Move just the two paws on the existing laptop sprite. */
+@media(prefers-reduced-motion:no-preference){
+ .at-desk .cat[data-pose=laptop]:before,.at-desk .cat[data-pose=laptop]:after{
+  content:'';position:absolute;inset:0;background:inherit;
+  clip-path:inset(60% 62% 26% 23%);animation:tap-key .48s steps(1) infinite
+ }
+ .at-desk .cat[data-pose=laptop]:after{clip-path:inset(60% 34% 26% 51%);animation-delay:-.24s}
+ @keyframes tap-key{0%,52%,100%{transform:none}25%{transform:translateY(2%)}}
+}

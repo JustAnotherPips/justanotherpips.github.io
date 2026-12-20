@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="style.css">
 <script type="module" src="app.mjs"></script>
 <script type="module" src="post-desk.mjs"></script>
+<script type="module" src="contact.mjs"></script>
 <script type="module" src="companion.mjs"></script>
 </head>
 <body id="top">
@@ -213,11 +214,52 @@
  </div>
 </section>
 <section class="contact wrap" id="contact" aria-labelledby="contact-heading">
- <div><h2 id="contact-heading"><span>Where are you</span><br><em>getting stuck?</em></h2>
- <p>Tell me what you’re doing today and what you’d like to change. A few lines about the task, the feature or the bug are enough.</p></div>
+ <div class="task-intro">
+  <h2 id="contact-heading"><span>Have a task</span><br><em>in mind?</em></h2>
+  <p>Share one thing you’d like to build, fix or automate. I’ll email you the first steps I’d take. The initial review is free.</p>
+ </div>
+ <div class="task-perch" aria-hidden="true"></div>
+ <form id="task-request" method="post" action="https://formspree.io/f/mqpbdvwj" aria-labelledby="contact-heading" hidden>
+  <fieldset>
+   <legend class="visually-hidden">Send Matthew a sample task</legend>
+   <label>Your name
+    <input type="text" name="name" autocomplete="name" required maxlength="100">
+   </label>
+   <label>Reply email
+    <input type="email" name="email" autocomplete="email" required maxlength="254">
+   </label>
+   <label>Company <span>(optional)</span>
+    <input type="text" name="company" autocomplete="organization" maxlength="120">
+   </label>
+   <label>Task type
+    <select name="category" required>
+     <option value="">Choose a type</option>
+     <option data-topic="app" value="Software development">Development</option>
+     <option data-topic="workflow" value="AI and automation">AI &amp; automation</option>
+     <option data-topic="bug">Software testing</option>
+     <option data-topic="ops" value="Business operations">Operations</option>
+     <option data-topic="other">Something else</option>
+    </select>
+   </label>
+   <label class="task-body">What do you need help with?
+    <textarea name="message" rows="4" maxlength="3000" required aria-describedby="task-safety"
+     placeholder="I copy orders into a spreadsheet every morning. Can you help me automate that?"></textarea>
+   </label>
+   <small id="task-safety">Please leave out passwords, customer data and confidential details.</small>
+   <input type="text" name="_gotcha" hidden tabindex="-1" autocomplete="off">
+   <div class="task-actions">
+    <button class="button" type="submit"><span>Send task</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    <small id="task-mode">Uses Formspree for delivery</small>
+   </div>
+  </fieldset>
+  <div class="task-result">
+   <p id="task-status" role="status" aria-atomic="true" tabindex="-1"></p>
+   <button class="minor" id="task-again" type="button" hidden>Send another task</button>
+  </div>
+ </form>
  <div class="reach">
   <a class="email" href="mailto:matthewtejano242@gmail.com">matthewtejano242@gmail.com</a>
-  <div class="links"><button type="button" class="minor" id="copy-email">Copy email</button>
+  <div class="links"><button type="button" class="minor" id="copy-email" hidden>Copy email</button>
    <a class="link" href="https://www.linkedin.com/in/matthew-rod-m-tejano-755a6022a/">LinkedIn <svg aria-hidden="true"><use href="#out"/></svg></a>
    <a class="link" href="Matthew_Rod_Tejano_Resume.pdf" download>Download résumé</a>
   </div>
