@@ -36,6 +36,7 @@ function pose(name, bounce = false) {
 function settle() {
   if (!bubble.hidden || grab) return;
   if (placed) return pose('alert');
+  if (travelling) return pose('walk');
   if (atDesk) return pose(deskPose);
   pose(!following ? 'sleep' : moving ? 'walk' : 'alert');
 }
@@ -47,10 +48,9 @@ function dismiss() {
 }
 const edges = [
   [home,'top'],
-  ...['marketplace','drafts','game','about'].map(id => [document.getElementById(id),'bottom']),
-  [document.querySelector('footer'),'top']
+  ...['marketplace','drafts','game','about'].map(id => [document.getElementById(id),'bottom'])
 ];
-let previousX = null, atDesk = false, deskPose = 'sleep', idleTimer, sleepTimer;
+let drawn, lastFrame, travelling = false, atDesk = false, deskPose = 'sleep', idleTimer, sleepTimer;
 
 // React to activity only. The cat never reads the visitor's text.
 function workAlongside(event) {
@@ -71,7 +71,7 @@ request.addEventListener('focusout', queuePosition);
 
 // Each rule has a visible travel interval. Between rules, use the outside
 // margin on large screens and the clear space beside the logo on small ones.
-function route(y, width, height, line) {
+function route(y, width, height, line, formBox) {
   const narrow = width < 930;
   const limit = Math.max(0, document.documentElement.scrollHeight - height);
   const levels = edges.map(([el,edge]) => el.getBoundingClientRect()[edge] + y);
@@ -82,14 +82,18 @@ function route(y, width, height, line) {
 
   const perch = desk.getBoundingClientRect();
   const visibleBottom = window.visualViewport?.height || height;
-  if (perch.top >= bar.offsetHeight + 3 && perch.bottom <= visibleBottom) {
+  // Walk to the middle of the last divider before descending through
+  // the empty column between the introduction and the form.
+  const aboveDesk = levels.at(-1) - y;
+  const turn = height * .38;
+  const editing = request.contains(document.activeElement);
+  if (perch.top >= bar.offsetHeight + 3 && perch.bottom <= visibleBottom &&
+      (narrow || editing || aboveDesk <= turn || y >= limit - 1)) {
     const size = narrow ? 64 : 80;
     return {desk:true,x:perch.left + (perch.width-size)/2,base:perch.bottom,size};
   }
   // When the keyboard leaves too little room, use the safe navigation gap.
-  const editing = request.contains(document.activeElement);
-  const formBox = request.getBoundingClientRect();
-  if ((narrow && perch.top < bar.offsetHeight + 3) ||
+  if (perch.top < bar.offsetHeight + 3 ||
       (editing && formBox.bottom > bar.offsetHeight && formBox.top < visibleBottom)) {
     return {desk:true,header:true,fraction:.5};
   }
@@ -104,11 +108,12 @@ function route(y, width, height, line) {
     const before = i ? (level - levels[i-1]) * .4 : height;
     const after = i+1 < levels.length ? (levels[i+1] - level) * .4 : height;
     const start = Math.max(4,level - Math.min(height * .91, floor + before));
-    const end = Math.min(limit,level - Math.max(bar.offsetHeight + size + 12,floor - after));
+    const last = !narrow && i === levels.length - 1;
+    const end = Math.min(limit,level - (last ? turn : Math.max(bar.offsetHeight + size + 12,floor - after)));
     if (end - start < 64) continue;
     const backwards = spans.length % 2 === 0;
-    spans.push({level,start,end,from:spans.length ? (backwards ? right : left) : first.x,
-      to:backwards ? left : right});
+    spans.push({level,start,end,last,from:spans.length ? (backwards ? right : left) : first.x,
+      to:last ? perch.left + (perch.width-size)/2 : backwards ? left : right});
   }
   let prev;
   for (const span of spans) {
@@ -120,7 +125,8 @@ function route(y, width, height, line) {
       return {x:prev.to, base:from + (to - from) * f, size};
     }
     if (y <= span.end) {
-      const t = (y-span.start)/(span.end-span.start);
+      const fraction = (y-span.start)/(span.end-span.start);
+      const t = span.last ? 1 - (1-fraction)**3 : fraction;
       return {x:span.from + (span.to-span.from)*t, base:span.level - y + 1,
         size:prev ? size : startSize + (size-startSize)*Math.min(1,t*5)};
     }
@@ -132,6 +138,7 @@ function route(y, width, height, line) {
 }
 
 function paint(x,base,size,width) {
+  drawn = {x,base,size};
   // The tabby can be anywhere along a divider. Keep its reply on the page.
   const spaceRight = width - x - size;
   const centered = Math.max(spaceRight,x) < 253;
@@ -144,7 +151,27 @@ function paint(x,base,size,width) {
   dock.style.setProperty('--y', Math.round(base - size) + 'px');
 }
 
-function position() {
+// Use the last drawn position, including the end of a drag. Re-aim on
+// each frame so a reversing scroll never restarts a preset animation.
+function approach(x,base,size,now) {
+  const dt = clamp(0,now - lastFrame,travelling ? 32 : 17);
+  lastFrame = now;
+  if (!drawn || calm.matches || resting) return {x,base,size};
+  const dx = x - drawn.x, dy = base - drawn.base, ds = size - drawn.size;
+  const distance = Math.max(Math.hypot(dx,dy), Math.abs(ds)*3);
+  if (Math.abs(dx + ds/2) > 1) dock.classList.toggle('rightward', dx + ds/2 > 0);
+  const stride = Math.min(1.48, .24 + distance / 65) * dt;
+  if (distance <= Math.max(1,stride)) return {x,base,size};
+  const t = stride / distance;
+  return {
+    x:drawn.x + dx*t,
+    base:drawn.base + dy*t,
+    size:drawn.size + ds*t,
+    inTransit:true
+  };
+}
+
+function position(now = performance.now()) {
   frame = null;
   const y = Math.max(0, window.scrollY);
   const width = document.documentElement.clientWidth;
@@ -153,12 +180,10 @@ function position() {
   if (placed && Math.abs(y-previousY) < .2 && placed.x + placed.size <= width && placed.top + placed.size <= height) return;
   placed = null;
   const line = home.getBoundingClientRect();
-  const pos = route(y,width,height,line);
+  const formBox = request.getBoundingClientRect();
+  const pos = route(y,width,height,line,formBox);
   following = !resting && !calm.matches && (pos.header || Math.abs(pos.base-line.top-1) > 1 ||
     Math.abs(pos.x - line.right + pos.size + 5) > 1);
-  const arrived = !atDesk && pos.desk;
-  atDesk = Boolean(pos.desk);
-  dock.classList.toggle('at-desk', atDesk);
   // Keep the navigation stable when switching between two dividers.
   document.body.classList.toggle('cat-room', width < 930 && !calm.matches && !resting);
   let {x,base,size} = pos;
@@ -169,24 +194,49 @@ function position() {
     x = start + 3 + (gap - size - 6) * pos.fraction;
     base = bar.offsetHeight - 1;
   }
-  paint(x,base,size,width);
+  // Take the corner at the desk instead of cutting across the inputs.
+  // Going back up, clear the form before turning onto the divider.
+  let corner = false;
+  if (drawn && width >= 930 && !calm.matches && !resting && formBox.width) {
+    const rail = formBox.top - 36;
+    if (pos.desk && !pos.header && x + size <= formBox.left - 4 && drawn.x + drawn.size > formBox.left - 4) {
+      base = drawn.base - drawn.size > formBox.bottom ? formBox.bottom + size + 8 : rail;
+      corner = true;
+    } else if (!pos.desk && drawn.x + drawn.size <= formBox.left && drawn.base > rail &&
+        x + size > formBox.left && base < rail) {
+      x = drawn.x;
+      size = drawn.size;
+      corner = true;
+    }
+  }
+  const next = approach(x,base,size,now);
+  const far = drawn && Math.hypot(x-drawn.x,base-drawn.base) > 60;
+  if (far && !travelling && next.inTransit && cat.animate && !dock.hidden) {
+    // A small lift over breaks in the path. The actual button travels too.
+    hop?.cancel();
+    hop = cat.animate([
+      {transform:'none'}, {transform:'translateY(-12px)',offset:.4}, {transform:'none'}
+    ], {duration:260,easing:'ease-in-out'});
+  }
+  travelling = corner || Boolean(next.inTransit);
+  // A fast page jump can put a field under the moving cat for a few frames.
+  const crossesForm = travelling && next.x + next.size > formBox.left - 8 && next.x < formBox.right + 8 &&
+    next.base > formBox.top - 80 && next.base - next.size < formBox.bottom + 80;
+  pet.style.pointerEvents = crossesForm ? 'none' : '';
+  atDesk = Boolean(pos.desk) && !travelling;
+  dock.classList.toggle('at-desk', atDesk);
+  paint(next.x,next.base,next.size,width);
   if (Math.abs(y-previousY) > .2) {
-    if (previousX != null && Math.abs(x-previousX) > .1) dock.classList.toggle('rightward', x > previousX);
     moving = following;
     clearTimeout(stopTimer);
     stopTimer = setTimeout(() => { moving = false; settle(); }, 190);
     if (!bubble.hidden) dismiss();
   }
   previousY = y;
-  previousX = x;
   settle();
-  if (arrived && !dock.hidden && !calm.matches && cat.animate) {
-    hop?.cancel();
-    hop = cat.animate([{opacity:0,transform:'translateY(3px)'},{opacity:1,transform:'none'}],
-      {duration:220,easing:'ease-out'});
-  }
   dock.hidden = false;
-  pet.tabIndex = base <= bar.offsetHeight || base-size >= height ? -1 : 0;
+  pet.tabIndex = next.base <= bar.offsetHeight || next.base-next.size >= height ? -1 : 0;
+  if (travelling) queuePosition();
 }
 function queuePosition() {
   if (frame == null) frame = requestAnimationFrame(position);
@@ -210,6 +260,8 @@ function place(x, top, size) {
   const {width,height} = bounds();
   x = clamp(4, x, width - size - 4);
   top = clamp(4, top, height - size - 6);
+  travelling = false;
+  pet.style.pointerEvents = '';
   placed = {x,top,size};
   paint(x,top+size,size,width);
 }
@@ -294,7 +346,7 @@ function endGrab(event, cancelled) {
   if (pet.hasPointerCapture(g.id)) pet.releasePointerCapture(g.id);
   suppressClick = g.dragged || cancelled;
   if (!g.dragged) {
-    if (window.scrollY !== previousY) queuePosition();
+    if (travelling || window.scrollY !== previousY) queuePosition();
     else if (bubble.hidden && cat.dataset.pose === 'walk' && !moving) settle();
     return;
   }
@@ -332,6 +384,7 @@ pet.addEventListener('pointermove', event => {
     if (x >= grab.leftEdge && x <= grab.rightEdge &&
         y >= grab.topEdge && y <= grab.bottomEdge) return;
     grab.dragged = true;
+    travelling = false;
     clearTimeout(stopTimer);
     hop?.cancel();
     dismiss();
