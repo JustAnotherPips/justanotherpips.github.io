@@ -3,7 +3,7 @@ const byId = id => document.getElementById(id);
 for (const trigger of document.querySelectorAll('[data-modal]')) {
   const panel = byId(trigger.dataset.modal);
   trigger.addEventListener('click', () => {
-    if (panel.id === 'viewer') showScreen(detailIndex, true);
+    if (panel.id === 'viewer') showScreen(current, true);
     panel.showModal();
     panel.scrollTop = 0;
   });
@@ -13,7 +13,6 @@ for (const trigger of document.querySelectorAll('[data-modal]')) {
   panel.addEventListener('click', e => { if (e.target === panel) panel.close(); });
 }
 
-const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
 // A single SELECT over the displayed rows. Never evaluate input as JS or send it to a database.
 const query = byId('query');
@@ -102,56 +101,52 @@ byId('retry').addEventListener('click', () => {
 runQuery(true);
 
 const all = selector => [...document.querySelectorAll(selector)];
-const phones = all('.phone');
+const gallery = document.querySelector('.gallery');
 const viewer = byId('viewer');
+const screens = all('.phone img');
+const phone = gallery.querySelector('.phone');
+const tabs = all('[data-tab]');
 let current = 0;
-let detailIndex = 0;
-let zoomed = 0;
 
-function switchImage(target, i) {
-  const original = phones[i].querySelector('img');
-  target.src = original.src;
-  target.alt = original.alt;
-  if (!reduced.matches) target.animate([
-    {opacity: .5, transform: 'translateY(3px)'}, {opacity: 1, transform: 'translateY(0)'}
-  ], {duration: 240, easing:'ease-out'});
-}
 function showScreen(index, inViewer = viewer.open) {
-  const selected = (index + phones.length) % phones.length;
-  const parent = inViewer ? viewer : document.querySelector('.gallery');
-  parent.querySelector('[data-caption]').textContent = phones[selected].dataset.title;
-  if (inViewer) {
-    zoomed = selected;
-    switchImage(byId('enlarged'), selected);
-    return;
-  }
-  current = selected;
-  phones.forEach((phone, i) => {
-    const slot = (i - current + phones.length) % phones.length;
-    phone.dataset.position = ['center', 'right', 'left'][slot];
-    phone.setAttribute('aria-label', (slot === 0 ? 'Enlarge ' : 'Show ') + phone.dataset.title + ' screenshot');
+  const i = (index + screens.length) % screens.length;
+  const image = screens[i];
+  const title = image.dataset.title;
+  const reverse = (i - current + screens.length) % screens.length === 2;
+  current = i;
+  gallery.nextElementSibling.querySelectorAll('.beat').forEach((beat,n) => beat.classList.toggle('active',n === i));
+  gallery.querySelector('[data-caption]').textContent = title;
+  gallery.querySelector('.plate-count').textContent = '0' + (i + 1) + ' / 03';
+  phone.setAttribute('aria-label','Enlarge ' + title + ' screenshot');
+  phone.style.setProperty('--from', reverse ? '-6%' : '6%');
+  screens.forEach((img,n) => {
+    img.setAttribute('aria-hidden',String(n !== i));
+    tabs[n].setAttribute('aria-pressed',String(n === i));
   });
+  if (inViewer) {
+    const zoom = byId('enlarged');
+    zoom.src = image.src;
+    zoom.alt = image.alt;
+    viewer.querySelector('[data-caption]').textContent = title;
+  }
 }
-function shift(step) {
-  showScreen((viewer.open ? zoomed : current) + step);
-}
-phones.forEach((phone, i) => phone.addEventListener('click', () => {
-  if (current !== i) return showScreen(i);
-  showScreen(i, true);
-  viewer.showModal();
-}));
-all('[data-shift]').forEach(btn => btn.addEventListener('click', () => shift(Number(btn.dataset.shift))));
-for (const region of [document.querySelector('.gallery'), viewer]) {
+showScreen(0);
+tabs.forEach((tab,i) => tab.addEventListener('click', () => showScreen(i)));
+all('[data-shift]').forEach(btn => btn.addEventListener('click', () => showScreen(current + Number(btn.dataset.shift))));
+for (const region of [gallery,viewer]) {
   region.addEventListener('keydown', e => {
     if (['ArrowLeft','ArrowRight'].includes(e.key)) {
       e.preventDefault();
-      shift(e.key === 'ArrowRight' ? 1 : -1);
+      showScreen(current + (e.key === 'ArrowRight' ? 1 : -1));
     }
   });
   let start, suppress = false;
   region.addEventListener('pointerdown', e => {
     suppress = false;
-    if (e.isPrimary) start = [e.clientX, e.clientY];
+    if (e.isPrimary) {
+      start = [e.clientX, e.clientY];
+      if (e.target.tagName === 'IMG' && e.pointerType === 'mouse') e.target.setPointerCapture(e.pointerId);
+    }
   });
   region.addEventListener('pointercancel', () => { start = undefined; });
   region.addEventListener('pointerup', e => {
@@ -159,7 +154,7 @@ for (const region of [document.querySelector('.gallery'), viewer]) {
     const dx = e.clientX - start[0], dy = e.clientY - start[1];
     start = undefined;
     if (Math.abs(dx) > 40 && Math.abs(dx) > 1.5 * Math.abs(dy)) {
-      shift(dx < 0 ? 1 : -1);
+      showScreen(current + (dx < 0 ? 1 : -1));
       suppress = true;
     }
   });
@@ -171,22 +166,28 @@ for (const region of [document.querySelector('.gallery'), viewer]) {
     }
   },true);
 }
-const steps = all('[data-show]');
-const compact = matchMedia('(max-width: 750px)');
-function focusScreen(index) {
-  const changed = detailIndex !== index;
-  detailIndex = index;
-  steps.forEach((node, i) => {
-    node.setAttribute('aria-pressed', i === index);
-    node.nextElementSibling.hidden = compact.matches && i !== index;
-  });
-  if (changed) switchImage(byId('detail-img'), index);
-}
-steps.forEach((btn, i) => btn.addEventListener('click', () => {
-  focusScreen(i);
+
+// Each paragraph owns one illustration. Leave a manual choice alone until
+// the reading line reaches a different paragraph.
+const stories = all('.story').map(story => ({
+  beats: [...story.querySelectorAll('.beat')],
+  stage: story.previousElementSibling,
+  index: -1
 }));
-compact.addEventListener('change', () => focusScreen(detailIndex));
-focusScreen(detailIndex);
+const stacked = matchMedia('(max-width:820px)');
+function followStory(story) {
+  const {beats,stage} = story;
+  const edge = stacked.matches ? stage.getBoundingClientRect().bottom : 0;
+  const line = stacked.matches && innerHeight > 540
+    ? edge + Math.min(108,Math.max(56,(innerHeight-edge)*.34))
+    : Math.min(innerHeight*.55,610);
+  const index = Math.max(0,beats.findLastIndex(beat => beat.getBoundingClientRect().top < line));
+  if (index === story.index) return;
+  story.index = index;
+  if (stage === gallery) showScreen(index);
+  else stage.dispatchEvent(new CustomEvent('scene',{detail:index}));
+}
+
 
 // Use the visible results table as the single source for the timing graph.
 const timings = all('.perf tbody tr').map(row =>
@@ -238,13 +239,14 @@ byId('copy-email').addEventListener('click', async () => {
   copyTimer = setTimeout(() => { status.textContent = ''; }, 5000);
 });
 
-// Position hints only. Scrolling never changes a demo or chooses a screen.
+// Batch the reading line and project updates in a single frame.
 const topBar = document.querySelector('header');
 const links = all('.navlinks a[href^="#"]');
 const chapters = links.map(link => byId(link.hash.slice(1)));
 let pending = false;
 function updatePosition() {
   pending = false;
+  if (!document.querySelector('dialog[open]')) stories.forEach(followStory);
   const y = Math.max(0, window.scrollY);
   const range = Math.max(1, document.documentElement.scrollHeight - innerHeight);
   const pct = Math.min(1, y / range);

@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="connect-src https://formspree.io/f/mqpbdvwj; form-action https://formspree.io/f/mqpbdvwj; object-src 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Matthew Rod Tejano | AI Automation &amp; Full-Stack Developer</title>
 <meta name="description" content="Matthew Rod Tejano, full-stack developer in the Philippines. Explore a web and Android marketplace, a workflow automation simulation and an interactive SQL debugging exercise.">
@@ -11,13 +12,11 @@
 <meta property="og:url" content="https://justanotherpips.github.io/">
 <link rel="canonical" href="https://justanotherpips.github.io/">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/Lora-400Regular.woff" as="font" type="font/woff" crossorigin>
-<link rel="preload" href="tabby-held.webp" as="image">
-<link rel="stylesheet" href="style.css">
-<script type="module" src="app.mjs"></script>
-<script type="module" src="post-desk.mjs"></script>
-<script type="module" src="contact.mjs"></script>
-<script type="module" src="companion.mjs"></script>
+<link rel="stylesheet" href="style.css?v=folio1">
+<script type="module" src="post-desk.mjs?v=folio1"></script>
+<script type="module" src="app.mjs?v=folio1"></script>
+<script type="module" src="contact.mjs?v=folio1"></script>
+<script type="module" src="companion.mjs?v=folio1"></script>
 </head>
 <body id="top">
 <svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -25,19 +24,16 @@
 <symbol id="li" viewBox="0 0 24 24"><path fill="currentColor" d="M3 1h18a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2Zm1.5 8V20H8V9Zm1.74-5.5a2 2 0 1 0 .01 4 2 2 0 0 0-.01-4ZM10 9v11h3.42v-5.6c0-3.2 3.7-3.4 3.7 0V20h3.4v-6.6c0-5-4.6-5.7-7.1-3V9Z" fill-rule="evenodd"/></symbol>
 <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5H19V19" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linejoin="round"/></symbol>
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12H21M13 4L21 12 13 20" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"/></symbol>
-<symbol id="build" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"><path d="M12 18H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h15a1 1 0 0 1 1 1v2M2 8h10M6 21h6M9 18v3"/><rect x="15" y="10" width="7" height="11" rx="1.5"/><path d="M18 18.5h1.5"/></g></symbol>
-<symbol id="flow" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"><rect x="2.5" y="3" width="7" height="6.5" rx="1.5"/><rect x="14.5" y="14.5" width="7" height="6.5" rx="1.5"/><path d="M13 6.25h3a2 2 0 0 1 2 2v3m-2.5-2.5L18 11.25l2.5-2.5M11 18H8a2 2 0 0 1-2-2v-3m2.5 2.5L6 13l-2.5 2.5"/></g></symbol>
-<symbol id="inspect" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="10.3" cy="10.3" r="7.5"/><path d="m16 16 5.5 5.5M7 10l2.2 2.3 4.3-4.4"/></g></symbol>
 </defs></svg>
 <a class="skip" href="#work">Skip to projects</a>
 <div class="cover">
 <header>
  <div class="progress" aria-hidden="true"></div>
  <nav class="wrap" aria-label="Main">
-  <a class="logo" href="#top" aria-label="Matthew Rod Tejano, home"><img src="mark.svg" width="74" height="36" alt=""><span>Matthew Rod Tejano</span></a>
+  <a class="logo" href="#top" aria-label="Matthew Rod Tejano, home"><img src="mark.svg" width="74" height="36" alt=""></a>
   <div class="navlinks">
-   <a href="#work">Work</a><a href="#about">About</a><a href="Matthew_Rod_Tejano_Resume.pdf">Résumé <svg aria-hidden="true"><use href="#out"/></svg></a>
-   <a class="talk" href="#contact">Let’s talk <svg aria-hidden="true"><use href="#out"/></svg></a>
+   <a href="#work">Work</a><a href="#about">About</a><a href="Matthew_Rod_Tejano_Resume.pdf" download="Matthew_Rod_Tejano_Resume.pdf">Résumé <svg aria-hidden="true"><use href="#out"/></svg></a>
+   <a class="talk" href="#contact">Get in touch <svg aria-hidden="true"><use href="#out"/></svg></a>
   </div>
  </nav>
 </header>
@@ -45,31 +41,28 @@
 <section class="hero wrap" aria-labelledby="name">
  <div class="intro">
   <p class="availability"><span></span>Open to freelance &amp; part-time work</p>
-  <h1 id="name">What can I do<br><em>for you?</em></h1>
-  <p class="pitch">I’m Matthew Rod Tejano, a developer in the Philippines. I run a gaming marketplace on web and Android. I’ve also prototyped an AI tool that drafts posts for review.</p>
-  <nav class="services" aria-label="Find a project by what you need">
-   <a href="#drafts"><svg aria-hidden="true"><use href="#flow"/></svg><span>Automate a repetitive task</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-   <a href="#marketplace"><svg aria-hidden="true"><use href="#build"/></svg><span>Build a web or Android app</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-   <a href="#game"><svg aria-hidden="true"><use href="#inspect"/></svg><span>Find and fix a stubborn bug</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-  </nav>
+  <h1 id="name">Matthew Rod<br><em>Tejano<span>.</span></em></h1>
+  <p class="pitch">I’m a full-stack developer in the Philippines. I build web and Android apps, fix bugs and use AI to automate repetitive tasks.</p>
+  <a class="explore" href="#work">Explore my work <svg aria-hidden="true"><use href="#arrow"/></svg></a>
  </div>
- <figure class="gallery" aria-label="GOM Android screenshots">
-  <div class="devices">
-   <button class="phone" data-title="Marketplace" data-position="center" aria-label="Enlarge Marketplace screenshot"><img src="marketplace.webp" alt="Featured listings and browsing by game in GOM for Android" width="674" height="1536" draggable="false"></button>
-   <button class="phone" data-title="Create a listing" data-position="right" aria-label="Show Create a listing screenshot"><img src="create-listing.webp" alt="Account details on the listing form in GOM for Android" width="674" height="1536" draggable="false"></button>
-   <button class="phone" data-title="Safety Center" data-position="left" aria-label="Show Safety Center screenshot"><img src="safety-center.webp" alt="Account safety guides for individual games in GOM for Android" width="674" height="1536" draggable="false"></button>
-  </div>
-  <figcaption><div class="pager"><button data-shift="-1" aria-label="Previous app screen"><svg aria-hidden="true"><use href="#arrow"/></svg></button><span aria-live="polite" aria-atomic="true"><b>GOM Android</b><span class="slash">/</span><span data-caption>Marketplace</span></span><button data-shift="1" aria-label="Next app screen"><svg aria-hidden="true"><use href="#arrow"/></svg></button></div></figcaption>
- </figure>
+ <div class="studio" aria-hidden="true">
+  <img src="studio.svg" width="620" height="460" alt="">
+  <span class="monitor"></span>
+ </div>
 </section>
 <div class="wrap" id="work" tabindex="-1">
  <div class="work-title">
-  <h2>Selected work</h2>
+  <h2>Selected <em>work</em></h2>
+  <nav aria-label="Project index">
+   <a href="#marketplace"><span>01</span> Marketplace</a>
+   <a href="#drafts"><span>02</span> Post Desk</a>
+   <a href="#game"><span>03</span> Call of Debug</a>
+  </nav>
   <div class="cat-place" hidden>
    <button type="button" class="cat-pet" aria-label="Pet the cat" aria-describedby="cat-hint" aria-controls="cat-reply" aria-expanded="false">
     <span class="cat" aria-hidden="true" data-pose="sleep"></span>
    </button>
-   <span class="visually-hidden" id="cat-hint">Tap to pet. Drag past the cat’s outline to pick it up, or use the arrow keys to move it. Scroll to resume its walk. Press Escape to close the bubble or return the cat.</span>
+   <span class="visually-hidden" id="cat-hint">Tap to pet. Drag past the cat’s outline to pick it up, or use the arrow keys to move it. It wanders again after resting. Press Escape to close the bubble or call the cat back.</span>
    <div id="cat-reply" hidden>
     <p role="status" aria-atomic="true"></p>
     <div class="cat-actions">
@@ -79,99 +72,84 @@
    </div>
   </div>
  </div>
- <article class="project gom" id="marketplace">
+ <article class="project gom" id="marketplace" aria-labelledby="gom-title">
   <div class="copy">
    <p class="over"><span>01</span> Web &amp; Android</p>
-   <h3>GOM <em>Marketplace</em></h3>
-   <p>If your customers start on a laptop and finish on a phone, I can help make the same tasks work on both.</p>
-   <p>I founded Gamers Official Marketing, a marketplace for Filipino gamers. I took it from the web to Android and maintain its backend. I test uploads and buyer messages on a real phone before release.</p>
-   <div class="links"><a class="link" href="https://gamersofficialmarketing.online/">Visit GOM <svg aria-hidden="true"><use href="#out"/></svg></a><a class="link" href="https://gamersofficialmarketing.online/download">Android release <svg aria-hidden="true"><use href="#out"/></svg></a></div>
-   <details class="field-note">
-    <summary>How I caught an outdated app download</summary>
-    <p>Build 9 passed on my Redmi A5, but the public link still served Build 7 from a cache. That meant someone using the official link could install the old app.</p>
-    <p>After the cache was cleared, downloads from Manila and Hong Kong matched the signed Build 9 file. I installed the public download on my phone to check the last step myself.</p>
-   </details>
-   <p class="stack">React Native · Expo · Node.js · Express · PostgreSQL</p>
-   <a class="link inquiry" href="#contact" data-topic="app">Discuss an app idea <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+   <h3 id="gom-title">GOM <em>Marketplace</em></h3>
+   <p>I founded Gamers Official Marketing to give Filipino gamers a place to buy and sell accounts. I built the website, took it to Android and maintain the backend.</p>
   </div>
-  <div class="walk">
-   <div class="detail-phone"><button data-modal="viewer" aria-label="Enlarge selected app screen"><img id="detail-img" width="674" height="1536" alt="GOM marketplace" src="marketplace.webp"></button></div>
-   <div class="walk-copy"><h4>Explore the app</h4>
-   <button data-show="0" aria-pressed="true">Find a listing<svg aria-hidden="true"><use href="#arrow"/></svg></button><p>Compare listings by game, rank and price.</p>
-   <button data-show="1" aria-pressed="false">Sell an account<svg aria-hidden="true"><use href="#arrow"/></svg></button><p>Add account details, attach screenshots and review before posting.</p>
-   <button data-show="2" aria-pressed="false">Check a guide<svg aria-hidden="true"><use href="#arrow"/></svg></button><p>Read game-specific advice in the Safety Center before a trade.</p>
+  <figure class="gallery stage" aria-label="GOM Android screenshot walkthrough">
+   <div class="print">
+    <div class="device">
+     <button class="phone" data-modal="viewer" aria-label="Enlarge Marketplace screenshot" aria-haspopup="dialog">
+      <img data-title="Marketplace" alt="Featured listings and browsing by game in GOM for Android" width="674" height="1536" draggable="false" src="marketplace.webp">
+      <img data-title="Create a listing" alt="Account details and upload steps in the GOM listing form" width="674" height="1536" draggable="false" src="create-listing.webp" aria-hidden="true">
+      <img data-title="Safety Center" alt="Game-specific account security guides in GOM" width="674" height="1536" draggable="false" src="safety-center.webp" aria-hidden="true">
+     </button>
+     <div class="app-bar" role="group" aria-label="Android demo screens">
+      <button class="market" data-tab="0" aria-label="Open Marketplace screen" title="Marketplace"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10v10h16V10M3 10l2-6h14l2 6q-2 4-6 0-3 4-6 0-4 4-6 0Zm6 10v-5h6v5"/></svg></button>
+      <button class="sell" data-tab="1" aria-label="Open Sell screen" title="Create a listing"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M7 12h10m-5-5v10"/></svg></button>
+      <button class="safety" data-tab="2" aria-label="Open Safety Center screen" title="Safety Center"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5ZM8 11l3 3 5-5"/></svg></button>
+     </div>
+    </div>
+    <span class="plate-count" aria-hidden="true">01 / 03</span>
    </div>
+   <figcaption><span data-caption aria-live="polite">Marketplace</span><span>Swipe · Tap to zoom</span></figcaption>
+  </figure>
+  <div class="story">
+   <section class="beat"><h4>Find the right account.</h4><p>A buyer can start with their game, then compare the rank, price and screenshots on each listing.</p></section>
+   <section class="beat"><h4>Switch to selling.</h4><p>Game and rank become the listing title. Sellers add screenshots and review the details before posting. I test uploads and buyer messages on my Redmi.</p></section>
+   <section class="beat"><h4>Keep the account secure.</h4><p>The Safety Center groups guides by game so buyers can check linked accounts and recovery settings after a trade.</p></section>
+   <p class="note"><strong>One release caught me out.</strong> Build 9 worked on my Redmi, but the public link still served Build 7. After the cache was cleared, I checked copies from Manila and Hong Kong against the signed file and installed the <a href="https://gamersofficialmarketing.online/download">Android download</a> myself.</p>
+   <p class="stack">React Native · Expo · Node.js · Express · PostgreSQL</p>
+   <div class="links"><a class="link" href="https://gamersofficialmarketing.online/">Visit GOM <svg aria-hidden="true"><use href="#out"/></svg></a><a class="link inquiry" href="#contact" data-topic="app">Discuss an app <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
   </div>
  </article>
- <article class="project" id="drafts" aria-labelledby="post-desk">
+ <article class="project desk" id="drafts" aria-labelledby="post-desk">
   <div class="copy">
    <p class="over"><span>02</span> Workflow automation</p>
    <h3 id="post-desk">GOM <em>Post Desk</em></h3>
-   <p>A seller updates a listing, but the old offer stays in the group chat. Buyers can end up asking about an item that’s already sold.</p>
-   <p>Try this simulation of a private prototype. Lower the price and mark the item sold to see the same Discord post change both times.</p>
+   <p>A seller lowers a price or sells an item, but the old offer stays in chat. I built a prototype that updates the original Discord post so buyers can see the current price or tell when the item has sold.</p>
   </div>
-  <section class="pd surface" id="pd-demo" aria-label="Simulated Discord announcement">
-   <div class="pd-heading"><p>Simulation</p><span>No live AI or posting</span></div>
-   <div class="pd-screen" hidden>
-    <div class="pd-source">
-     <div class="pd-visual" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6 8h17l12 12-15 15L6 21z"/><circle cx="13.5" cy="15" r="2.6"/><path d="m16 25 9-9m-5 13 9-9"/></svg></div>
-     <div><span>Fictional listing</span><strong>Aster Vale account</strong></div>
-     <span class="pd-price">₱2,500</span>
-    </div>
-    <div class="pd-post">
-     <div class="pd-channel"><span>Discord announcement</span><span>Message M-07</span></div>
-     <div class="pd-ad">
-      <p class="pd-body">Aster Vale account</p>
-      <p class="pd-offer">Available for ₱2,500</p>
-      <div class="pd-links"><span>View listing</span><span>Browse GOM</span></div>
-     </div>
+  <section class="pd stage" id="pd-demo" aria-label="Simulated Discord announcement" hidden>
+   <div class="print">
+    <div class="paper-post">
+     <div class="pd-channel"><span># announcements</span><span>M-07</span></div>
+     <div class="pd-name"><span aria-hidden="true">G</span>GOM Post Desk</div>
+     <p class="pd-body">Aster Vale account</p>
+     <p class="pd-offer">Available for ₱2,500</p>
+     <div class="pd-links"><span>View listing</span><span>Browse GOM</span></div>
+     <div class="pd-event">Listing approved</div>
     </div>
    </div>
-   <div class="pd-story">
-    <div class="pd-track" role="group" aria-label="Choose a moment" hidden></div>
-    <ol class="pd-steps">
-     <li><h4>One announcement</h4><p>Post Desk saves the message ID, M-07, so it can edit this post instead of sending another one.</p></li>
-     <li><h4>The price drops</h4><p>The seller drops the price from ₱2,500 to ₱2,250. The original post now shows the lower price.</p></li>
-     <li><h4>The item sells</h4><p>The sold notice replaces the price. The listing link disappears, but buyers can still browse GOM.</p></li>
-     <li><h4>The sold notice stays</h4><p>In this example, the late price update was dated before the sale. Post Desk ignored that update.</p></li>
-    </ol>
-    <span class="pd-status visually-hidden" role="status" aria-atomic="true"></span>
-    <div class="pd-controls" hidden>
-     <button type="button" class="button pd-next"><span>Lower the price</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
-     <button type="button" class="minor pd-back">Back</button>
-    </div>
-   </div>
+   <div class="pd-footer"><span>Simulation only</span><button type="button" class="pd-next"><span>Lower the price</span><svg aria-hidden="true"><use href="#arrow"/></svg></button></div>
+   <span class="pd-status visually-hidden" role="status" aria-atomic="true"></span>
   </section>
-  <div class="copy pd-notes">
-   <p>A bike shop could use this idea to update a single sale post. Customers could check the original message for the latest price or see that the bike sold.</p>
-   <details class="field-note">
-    <summary>What if an update arrives late?</summary>
-    <p>A rule can queue a Discord post when its checks pass. This example starts with an approved fictional listing that passed those checks.</p>
-    <p>In the prototype test, a duplicate was skipped. A price update arrived after the simulated sale. It had an earlier timestamp than the sale, so the prototype ignored it and the offer stayed closed.</p>
-    <p>The test used an explicit sold status. A listing disappearing from view alone doesn’t establish a sale.</p>
-   </details>
+  <div class="story">
+   <section class="beat"><h4>One post, one ID.</h4><p>A rule can queue a post when a listing passes its checks. In this simulation, Post Desk saves the message ID, M-07, so it can edit the same post. No live posting or AI is involved.</p></section>
+   <section class="beat"><h4>The price drops.</h4><p>The seller cuts the price from ₱2,500 to ₱2,250. Post Desk uses M-07 to edit the original announcement.</p></section>
+   <section class="beat"><h4>The seller marks it sold.</h4><p>The price and listing link disappear. Buyers see a sold notice in the same message.</p></section>
+   <section class="beat"><h4>An old update arrives.</h4><p>In this test, a price change arrived after the sale but had an earlier timestamp. Post Desk ignored that update and the sold notice stayed in place.</p></section>
+   <p class="note"><strong>What I caught in testing</strong> — With AI off, an unrelated question triggered a sales draft. I fixed the issue and retested that case separately.</p>
    <p class="stack">JavaScript · Node.js · SQLite</p>
    <a class="link inquiry" href="#contact" data-topic="workflow">Talk about a task you repeat <svg aria-hidden="true"><use href="#arrow"/></svg></a>
   </div>
  </article>
- <article class="project" id="game" aria-labelledby="game-heading">
+ <article class="project debug" id="game" aria-labelledby="game-heading">
   <div class="copy">
    <p class="over"><span>03</span> Testing &amp; debugging</p>
    <h3 id="game-heading">Call of <em>Debug</em></h3>
-   <p>I can help turn “sometimes it fails” into a repeatable test. In this example, a scoring rule rejects someone who earns exactly 80 points. Can you find the mistake?</p>
-   <p>I’m the main developer of Call of Debug, a multiplayer thesis game in development. I connected Unity to the multiplayer backend with SignalR and built the lobby code system for two to four players.</p>
-   <p>The game checks each fix against test cases. I also investigated delays that kept other players waiting while one player’s code ran.</p>
+   <p>In the multiplayer thesis game I’m developing, a player has to fix a bug to keep a tile. I’m the main developer. I built the two-to-four-player lobby and connected Unity to the server with SignalR.</p>
    <p class="stack">Unity · C# · ASP.NET Core · SignalR · PostgreSQL</p>
    <a class="link inquiry" href="#contact" data-topic="bug">Describe a bug <svg aria-hidden="true"><use href="#arrow"/></svg></a>
   </div>
-  <figure class="turn-example surface">
-   <img src="turn.svg" alt="" width="480" height="220">
+  <figure class="turn-example">
+   <img src="turn.svg" alt="A roll of two takes the player from tile 5 to tile 7." width="480" height="220">
    <figcaption>
-    <p class="turn-label">Illustrated turn · SQL</p>
     <h4>Can you keep tile 7?</h4>
-    <p>Roll a two from tile 5. To keep tile 7, fix a query so every player with at least 80 points qualifies.</p>
-    <button class="button" data-modal="game-demo" aria-haspopup="dialog">Open SQL editor</button>
-    <p class="demo-limit">Simplified browser exercise with sample scores.</p>
+    <p>Bea scored exactly 80. The query leaves her out even though 80 qualifies. Can you fix it?</p>
+    <button class="link" data-modal="game-demo" aria-haspopup="dialog">Try the SQL exercise <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    <p class="demo-limit">JavaScript checks a single SELECT against sample scores. No database.</p>
    </figcaption>
   </figure>
   <details class="history">
@@ -179,10 +157,9 @@
    <div class="study">
     <div>
      <h4>What changed with a frame limit?</h4>
-     <p>During development, I flagged a delay after submitting a fix. An earlier local test compared the same C# challenge with Unity running uncapped and with a 60 FPS limit.</p>
-     <p>Median time in the code runner fell from 1,027 ms to 556 ms in that test. Code checks feel fast in my recent playtests. The numbers here come from the earlier test.</p>
+     <p>While testing a delay between turns, I compared the same C# challenge in Unity with and without a 60 FPS limit. These timings cover the runner on one PC in an earlier local test with two players.</p>
     </div>
-  <figure class="perf surface">
+    <figure class="perf surface">
    <h4>Historical C# runner times</h4>
    <div class="segment" role="group" aria-label="Compare test results">
     <button aria-pressed="true">Median</button><button aria-pressed="false">Run 1</button><button aria-pressed="false">Run 2</button><button aria-pressed="false">Run 3</button>
@@ -193,24 +170,25 @@
     <div class="barlabel">Uncapped <strong id="before">1,027 ms</strong></div><div class="bar"><div></div></div>
     <div class="barlabel">60 FPS limit <strong id="after">556 ms</strong></div><div class="bar improved"><div></div></div>
    </div>
-   <figcaption>One PC, two local players, three runs per setting. These timings cover the C# runner only.</figcaption>
-   <details id="method"><summary>Method and all six timings</summary>
-   <p>Two game clients ran on one PC. Each setting used the same question, test cases and sequence of submissions, two incorrect and one correct.</p>
+   <figcaption>Three runs per setting.</figcaption>
+   <div id="method">
+   <p>Each setting used the same question, test cases and sequence of submissions, two incorrect and one correct.</p>
    <table><caption>Runner time in milliseconds</caption><thead><tr><th>Setting</th><th>Run 1</th><th>Run 2</th><th>Run 3</th></tr></thead>
    <tbody><tr><td>Uncapped</td><td>1,027</td><td>722</td><td>1,128</td></tr>
    <tr><td>60 FPS</td><td>556</td><td>396</td><td>644</td></tr></tbody></table>
-   <p>The median is the middle value after sorting each row. The timer included compilation, test execution and cleanup. It excluded network and grading time.</p></details>
+   <p>The median is the middle value after sorting each row. The timer included compilation, test execution and cleanup. It excluded network and grading time.</p></div>
   </figure>
+
    </div>
   </details>
  </article>
 </div>
 <section id="about" class="wrap bio">
- <h2>About me</h2>
+ <h2>About <em>me</em></h2>
  <div>
-  <p>I’m a third-year Computer Science student at STI College Bacoor in the Philippines. At GOM, I spend part of my day reviewing listings, planning Facebook posts and keeping transaction records.</p>
-  <p>That’s where I find tasks worth automating. For example, I built a prototype that uses a local AI model to draft captions from listing details. I can review the wording and check the price before sharing a post.</p>
-  <a class="link" href="Matthew_Rod_Tejano_Resume.pdf">View my one-page résumé <svg aria-hidden="true"><use href="#out"/></svg></a>
+  <p>I’m a third-year Computer Science student at STI College Bacoor. I spend part of each day running GOM, reviewing listings, planning posts and keeping transaction records.</p>
+  <p>That’s where I find tasks worth automating. I prototyped a tool that uses a local AI model to draft captions from listing details. I check the wording and price before sharing anything.</p>
+  <a class="link" href="Matthew_Rod_Tejano_Resume.pdf" download="Matthew_Rod_Tejano_Resume.pdf">View my one-page résumé <svg aria-hidden="true"><use href="#out"/></svg></a>
  </div>
 </section>
 <section class="contact wrap" id="contact" aria-labelledby="contact-heading">
@@ -261,7 +239,7 @@
   <a class="email" href="mailto:matthewtejano242@gmail.com">matthewtejano242@gmail.com</a>
   <div class="links"><button type="button" class="minor" id="copy-email" hidden>Copy email</button>
    <a class="link" href="https://www.linkedin.com/in/matthew-rod-m-tejano-755a6022a/">LinkedIn <svg aria-hidden="true"><use href="#out"/></svg></a>
-   <a class="link" href="Matthew_Rod_Tejano_Resume.pdf" download>Download résumé</a>
+   <a class="link" href="Matthew_Rod_Tejano_Resume.pdf" download="Matthew_Rod_Tejano_Resume.pdf">Download résumé</a>
   </div>
   <span id="copy-status" role="status"></span>
  </div>

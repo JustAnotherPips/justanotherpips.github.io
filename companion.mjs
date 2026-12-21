@@ -1,5 +1,4 @@
 // Local Easter egg. A visitor can put the cat to sleep for this page visit.
-const home = document.querySelector('#work');
 const dock = document.querySelector('.cat-place');
 const pet = dock.querySelector('.cat-pet');
 const cat = pet.querySelector('.cat');
@@ -16,16 +15,30 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const replies = [
   ['alert', 'Mrrp? You found me.'],
   ['love', 'Prrrr. One more?'],
-  ['laptop', 'I found a bug. I ate it.'],
-  ['laptop', 'Matthew handles the code. I handle the mouse.'],
+  ['play', 'I found a bug. I ate it.'],
+  ['love', 'Matthew handles the code. I handle the mouse.'],
   ['love', 'My résumé? Four paws. Nine lives.']
 ];
-let pets = 0, resting = false, following = false, moving = false;
-let previousY = window.scrollY, frame, stopTimer, closeTimer, hop;
+// While scrolling, keep the paws on the current shelf. Pick a new one
+// only after the page settles. Idle actions use a separate timer.
+let pets = 0, resting = false, travelling = false, atDesk = false;
+let drawn, grab, placed, hop, frame, stopTimer, closeTimer, idleTimer;
+let suppressClick = false, scrolling = false, lastIdle = '', deskPose = 'sleep';
+let deskPause, deskSleep, lastLook = -6000, surface, anchorFrame;
 const clamp = (min, value, max) => Math.min(max, Math.max(min, value));
+const random = (a,b) => a + Math.random() * (b-a);
+const bounds = () => ({
+  width: document.documentElement.clientWidth,
+  height: Math.min(innerHeight, window.visualViewport?.height || innerHeight)
+});
+const divider = document.querySelector('.work-title');
+const monitor = document.querySelector('.monitor');
+const ledges = [...document.querySelectorAll('.project,.bio')];
+const modal = () => document.querySelector('dialog[open]');
+const still = () => calm.matches || resting || document.hidden || modal();
 
 function pose(name, bounce = false) {
-  if (cat.dataset.pose !== name) cat.dataset.pose = name;
+  cat.dataset.pose = name;
   if (!bounce || calm.matches || !cat.animate) return;
   hop?.cancel();
   hop = cat.animate([
@@ -34,108 +47,295 @@ function pose(name, bounce = false) {
   ], {duration:320,easing:'ease-out'});
 }
 function settle() {
-  if (!bubble.hidden || grab) return;
-  if (placed) return pose('alert');
-  if (travelling) return pose('walk');
-  if (atDesk) return pose(deskPose);
-  pose(!following ? 'sleep' : moving ? 'walk' : 'alert');
+  if (grab || !bubble.hidden) return;
+  pose(resting || calm.matches ? 'sleep' : travelling ? 'walk' : atDesk ? deskPose : 'alert');
 }
 function dismiss() {
+  if (bubble.hidden) return;
   clearTimeout(closeTimer);
   bubble.hidden = true;
   pet.setAttribute('aria-expanded','false');
   settle();
+  schedule();
 }
-const edges = [
-  [home,'top'],
-  ...['marketplace','drafts','game','about'].map(id => [document.getElementById(id),'bottom'])
-];
-let drawn, lastFrame, travelling = false, atDesk = false, deskPose = 'sleep', idleTimer, sleepTimer;
-
-// React to activity only. The cat never reads the visitor's text.
-function workAlongside(event) {
-  if (resting || grab || !event.target.matches('input:not([hidden]),textarea,select')) return;
+function interrupt() {
+  cancelAnimationFrame(frame);
   clearTimeout(idleTimer);
-  clearTimeout(sleepTimer);
-  if (event.type === 'input') {
+  dock.classList.remove('jumping');
+  travelling = false;
+}
+function scene() {
+  const {width,height} = bounds();
+  const head = bar.offsetHeight;
+  const narrow = width < 930;
+  const left = logo.getBoundingClientRect().right + 6;
+  const right = nav.getBoundingClientRect().left - 6;
+  const gap = Math.max(0,right-left);
+  const size = Math.min(narrow ? 43 : 52, gap);
+  const header = {id:'nav',base:head-1,size,min:left,max:right-size};
+  const task = desk.getBoundingClientRect();
+  const form = request.getBoundingClientRect();
+  const contact = form.top < height*.74 && form.bottom > head;
+  const surfaces = [header];
+  function shelf(id,anchor,edge,size) {
+    const box = anchor.getBoundingClientRect();
+    const base = box[edge];
+    if (base - size < head + 3 || base > height - 4 || box.width < size + 6) return;
+    surfaces.push({id,anchor,edge,base,size,min:box.left+3,max:box.right-size-3});
+  }
+  shelf('monitor',monitor,'top',narrow ? 53 : 70);
+  const normal = narrow ? 45 : 56;
+  shelf('work',divider,'top',normal);
+  for (const el of ledges) shelf(el.id,el,'bottom',normal);
+  for (const print of document.querySelectorAll('.print,.turn-example')) {
+    if (!narrow) shelf('print',print,'top',49);
+    // The left corner inside an illustration stays clear of the phone,
+    // its counter and the announcement. Skip it when the margin is tight.
+    const content = print.querySelector('.device,.paper-post');
+    if (!content) continue;
+    const box = print.getBoundingClientRect();
+    const room = content.getBoundingClientRect().left - box.left;
+    const size = narrow ? 40 : 49;
+    if (room >= size+12 && box.bottom <= height-4 && box.bottom-size > head+4)
+      surfaces.push({id:'corner',anchor:print,edge:'bottom',base:box.bottom,
+        size,min:box.left+5,max:box.left+room-size-6});
+  }
+  const deskSize = narrow ? 61 : 73;
+  const deskVisible = task.top >= head + 2 && task.bottom < height;
+  const x = task.left + (task.width - deskSize)/2;
+  const office = deskVisible ? {id:'office',anchor:desk,edge:'bottom',base:task.bottom,size:deskSize,min:x,max:x,desk:true}
+    : {...header,desk:true};
+  return {width,height,head,surfaces,office,contact:contact || (deskVisible && narrow),form};
+}
+function point(s, ratio) {
+  return {...s, x:s.min + Math.max(0,s.max-s.min)*ratio};
+}
+function destination(view) {
+  const {surfaces,office,contact} = view;
+  if (contact) return point(office,.5);
+  const first = surfaces.find(s => s.id === 'monitor');
+  const same = surfaces.find(s => s.anchor && s.anchor === surface?.anchor && s.id === surface.id);
+  if (same && !(first && scrollY < 2 && same !== first)) {
+    return {...same,x:clamp(same.min,drawn.x,same.max)};
+  }
+  if (first) return point(first,.56);
+  const line = surfaces.find(s => s.id !== 'nav');
+  if (line) return point(line,line.id === 'print' ? .78 : .86);
+  // Give each long section a different resting spot along the header.
+  const i = ledges.findIndex(el => el.getBoundingClientRect().bottom > view.height*.45);
+  return point(surfaces[0],i % 2 ? .75 : .24);
+}
+
+function obstacles(height) {
+  return [...document.querySelectorAll(
+    'header a, main a, main p, main h1, main h2, main h3, main h4, .stage, .turn-example, form, summary, .study, footer'
+  )].filter(el => !dock.contains(el) && (!el.closest('details:not([open])') || el.matches('summary'))).map(el=>el.getBoundingClientRect())
+    .filter(r=>r.width && r.height && r.bottom>0 && r.top<height);
+}
+const overlaps = (x,y,size,r) => x + size+3 > r.left && x-3 < r.right &&
+  y > r.top && y-size < r.bottom;
+function shield(passive) {
+  dock.classList.toggle('passive',passive);
+}
+function arrive(target) {
+  surface = target;
+  travelling = false;
+  atDesk = Boolean(target.desk);
+  dock.classList.toggle('at-desk',atDesk);
+  shield(scrolling);
+  dock.hidden = false;
+  pet.tabIndex = 0;
+  settle();
+  schedule();
+}
+function walk(target,view,wander=false) {
+  interrupt();
+  const {width,head,height,form} = view;
+  if (!drawn || calm.matches) {
+    paint(target.x,target.base,target.size,width);
+    arrive(target);
+    return;
+  }
+  const distance = Math.hypot(target.x-drawn.x,target.base-drawn.base);
+  if (distance < 2 && Math.abs(target.size-drawn.size)<2) {
+    paint(target.x,target.base,target.size,width);
+    return arrive(target);
+  }
+  const path = [];
+  const corner = (x,base,size) => path.push({x,base,size});
+  // Approach the desk along the clear column to its left. When leaving,
+  // stay in that column until the form has been cleared.
+  if (width >= 930 && form.width && form.top < height && form.bottom > head) {
+    const lane = view.office.id === 'office' ? view.office.min : form.left-82;
+    const top = Math.max(head-1,form.top-10);
+    if (target.id === 'office' && drawn.x + drawn.size > form.left && drawn.base <= top+10)
+      corner(lane,top,50);
+    else if (target.id === 'office' && drawn.x + drawn.size > form.left && drawn.base > top)
+      corner(lane,drawn.base,50);
+    else if (surface?.id === 'office' && target.x+target.size > form.left)
+      corner(lane,Math.min(top,drawn.base),50);
+  }
+  if (width < 930 && Math.abs(target.base-drawn.base)>155 &&
+      (target.desk || surface?.desk || target.id === 'nav')) {
+    // Travel along the edge of a narrow screen, outside the form.
+    const rail = Math.max(1,Math.round(width*.055)-33);
+    corner(rail,drawn.base,31);
+    corner(rail,target.base,31);
+  }
+  path.push(target);
+  surface = null;
+  travelling = true;
+  atDesk = false;
+  dock.classList.remove('at-desk');
+  shield(true);
+  pose('walk');
+  function leg() {
+    const from = drawn, to = path.shift();
+    const dx = to.x-from.x, dy = to.base-from.base;
+    const length = Math.hypot(dx,dy);
+    const jumping = Math.abs(dy)>26;
+    const ms = jumping ? clamp(335,280 + length*.48,670) :
+      clamp(115,length / (wander ? .15 : .74),wander ? 1550 : 980);
+    if (Math.abs(dx) > 3) dock.classList.toggle('rightward',dx>0);
+    dock.classList.toggle('jumping',jumping);
+    // A short push off, then gravity brings the paws down to the new ledge.
+    const apex = Math.min(from.base,to.base) - clamp(0,Math.min(from.base-from.size,to.base-to.size)-4,27);
+    const up = Math.sqrt(from.base-apex), down = Math.sqrt(to.base-apex);
+    let elapsed = 0, previous;
+    function tick(now) {
+      const dt = Math.min(36,now - (previous ?? now));
+      previous = now;
+      elapsed += dt;
+      const t = Math.min(1,elapsed/ms);
+      const f = t * t * (3-2*t);
+      const x = from.x+dx*f;
+      const base = jumping ? apex + ((up+down)*t-up)**2 : from.base+dy*f;
+      const size = from.size + (to.size-from.size)*f;
+      paint(x,base,size,width);
+      if (t < 1) frame = requestAnimationFrame(tick);
+      else if (path.length) leg();
+      else {
+        dock.classList.remove('jumping');
+        arrive(target);
+        if (jumping && !scrolling) {
+          hop?.cancel();
+          hop = cat.animate?.([{transform:'scale(1.08,.88)'},{transform:'none'}],
+            {duration:155,easing:'ease-out'});
+        }
+      }
+    }
+    frame = requestAnimationFrame(tick);
+  }
+  leg();
+}
+function schedule(delay) {
+  clearTimeout(idleTimer);
+  if (still() || scrolling || travelling || grab || !bubble.hidden || atDesk) return;
+  idleTimer = setTimeout(idle,delay ?? random(3700,8500));
+}
+function idle() {
+  if (still() || scrolling || travelling || grab || !bubble.hidden || atDesk) return;
+  if (pet.matches(':focus-visible') || (matchMedia('(hover:hover)').matches && pet.matches(':hover'))) return schedule();
+  const view = scene();
+  const options = ['walk','walk','look','groom','stretch','sleep','play'].filter(v=>v!==lastIdle);
+  lastIdle = options[Math.floor(random(0,options.length))];
+  if (placed || lastIdle === 'walk') {
     placed = null;
-    deskPose = 'laptop';
-    idleTimer = setTimeout(() => { deskPose = 'alert'; settle(); }, 2400);
-  } else deskPose = 'alert';
-  sleepTimer = setTimeout(() => { deskPose = 'sleep'; settle(); }, 9500);
+    const ledge = view.surfaces.find(s=>s.id === surface?.id && s.anchor === surface.anchor);
+    const others = view.surfaces.filter(s=>s!==ledge && s.id!=='nav' &&
+      Math.abs(s.base-drawn.base)<240);
+    const spot = !ledge ? destination(view) : others.length && Math.random()<.32 ?
+      others[0] : ledge;
+    const dx = drawn.x - spot.min > (spot.max-spot.min)/2 ? -1 : 1;
+    const x = clamp(spot.min,drawn.x+dx*random(58,162),spot.max);
+    if (Math.abs(x-drawn.x)>9 || Math.abs(spot.base-drawn.base)>5)
+      return walk({...spot,x},view,true);
+    lastIdle = 'stretch';
+  }
+  dock.classList.toggle('rightward',Math.random()>.5);
+  pose(lastIdle);
+  idleTimer = setTimeout(()=>{
+    if (grab || !bubble.hidden) return;
+    settle();
+    schedule();
+  },lastIdle==='sleep' ? random(10500,25500) : random(1800,3100));
+}
+function position() {
+  clearTimeout(stopTimer);
+  cancelAnimationFrame(anchorFrame);
+  anchorFrame = null;
+  scrolling = false;
+  if (grab || document.hidden || modal()) return;
+  const view = scene();
+  if (calm.matches) {
+    // A fixed quiet spot. No scroll tracking, travel, bobbing or idle timers.
+    walk(point(view.surfaces[0],.4),view);
+    return;
+  }
+  const target = resting ? point(view.surfaces[0],.48) : destination(view);
+  walk(target,view);
+}
+function stayOnShelf() {
+  anchorFrame = null;
+  if (!surface?.anchor || grab || travelling || placed || !scrolling) return;
+  const base = surface.anchor.getBoundingClientRect()[surface.edge];
+  const {width,height} = bounds();
+  const top = bar.offsetHeight + drawn.size + 3;
+  // Hold at the edge if the perch goes out of view. A fast page jump
+  // must never carry the cat offscreen or snap it to the opposite edge.
+  if (Math.abs(base-drawn.base) > 72) return;
+  const y = clamp(top,base,height-4);
+  if (Math.abs(y-drawn.base) >= .5) paint(drawn.x,y,drawn.size,width);
+}
+function queuePosition() {
+  if (grab || document.hidden || modal()) return;
+  if (!scrolling) {
+    scrolling = true;
+    interrupt();
+    placed = null;
+    dismiss();
+    settle();
+    shield(true);
+  }
+  if (surface?.anchor && anchorFrame == null) anchorFrame = requestAnimationFrame(stayOnShelf);
+  clearTimeout(stopTimer);
+  stopTimer = setTimeout(position,185);
+}
+function onScroll() {
+  if ((calm.matches || resting) && !placed && surface?.id==='nav' && !travelling) {
+    dismiss();
+    return;
+  }
   queuePosition();
 }
-request.addEventListener('focusin', workAlongside);
-request.addEventListener('input', workAlongside);
-request.addEventListener('focusout', queuePosition);
-
-// Each rule has a visible travel interval. Between rules, use the outside
-// margin on large screens and the clear space beside the logo on small ones.
-function route(y, width, height, line, formBox) {
-  const narrow = width < 930;
-  const limit = Math.max(0, document.documentElement.scrollHeight - height);
-  const levels = edges.map(([el,edge]) => el.getBoundingClientRect()[edge] + y);
-  const middle = height * .55;
-  const startSize = narrow ? 54 : 64;
-  const first = {x:line.right - startSize - 5, base:line.top + 1, size:startSize};
-  if (calm.matches || resting || y <= 3 || height < 245) return first;
-
-  const perch = desk.getBoundingClientRect();
-  const visibleBottom = window.visualViewport?.height || height;
-  // Walk to the middle of the last divider before descending through
-  // the empty column between the introduction and the form.
-  const aboveDesk = levels.at(-1) - y;
-  const turn = height * .38;
-  const editing = request.contains(document.activeElement);
-  if (perch.top >= bar.offsetHeight + 3 && perch.bottom <= visibleBottom &&
-      (narrow || editing || aboveDesk <= turn || y >= limit - 1)) {
-    const size = narrow ? 64 : 80;
-    return {desk:true,x:perch.left + (perch.width-size)/2,base:perch.bottom,size};
-  }
-  // When the keyboard leaves too little room, use the safe navigation gap.
-  if (perch.top < bar.offsetHeight + 3 ||
-      (editing && formBox.bottom > bar.offsetHeight && formBox.top < visibleBottom)) {
-    return {desk:true,header:true,fraction:.5};
-  }
-
-  const size = narrow ? 38 : Math.min(60, Math.floor(line.left - 4));
-  const pad = Math.min(21, (line.left - size) / 2);
-  const left = narrow ? line.left : line.left - size - pad;
-  const right = narrow ? line.right - size : line.right + pad;
-  const floor = Math.max(middle, bar.offsetHeight + size + 10);
-  const spans = [];
-  for (const [i,level] of levels.entries()) {
-    const before = i ? (level - levels[i-1]) * .4 : height;
-    const after = i+1 < levels.length ? (levels[i+1] - level) * .4 : height;
-    const start = Math.max(4,level - Math.min(height * .91, floor + before));
-    const last = !narrow && i === levels.length - 1;
-    const end = Math.min(limit,level - (last ? turn : Math.max(bar.offsetHeight + size + 12,floor - after)));
-    if (end - start < 64) continue;
-    const backwards = spans.length % 2 === 0;
-    spans.push({level,start,end,last,from:spans.length ? (backwards ? right : left) : first.x,
-      to:last ? perch.left + (perch.width-size)/2 : backwards ? left : right});
-  }
-  let prev;
-  for (const span of spans) {
-    if (y < span.start) {
-      if (!prev) return first;
-      const f = (y-prev.end)/(span.start-prev.end);
-      if (narrow) return {header:true, fraction:prev.to === left ? f : 1-f};
-      const from = prev.level - prev.end, to = span.level - span.start;
-      return {x:prev.to, base:from + (to - from) * f, size};
-    }
-    if (y <= span.end) {
-      const fraction = (y-span.start)/(span.end-span.start);
-      const t = span.last ? 1 - (1-fraction)**3 : fraction;
-      return {x:span.from + (span.to-span.from)*t, base:span.level - y + 1,
-        size:prev ? size : startSize + (size-startSize)*Math.min(1,t*5)};
-    }
-    prev = span;
-  }
-  if (!prev) return first;
-  if (narrow) return {header:true,fraction:.5};
-  return {x:prev.to,base:Math.max(prev.level-y,bar.offsetHeight+size+12),size};
+// Event types only. Never read, retain or forward field values.
+function workAlongside(event) {
+  if (resting || grab || calm.matches || !event.target.matches('input:not([hidden]),textarea,select')) return;
+  clearTimeout(deskPause);
+  clearTimeout(deskSleep);
+  deskPose = event.type === 'input' ? 'laptop' : 'alert';
+  if (deskPose === 'laptop') deskPause = setTimeout(()=>{
+    deskPose = 'alert';
+    if (atDesk) settle();
+  },2900);
+  deskSleep = setTimeout(()=>{deskPose='sleep'; if (atDesk) settle();},9700);
+  if (placed) placed = null;
+  if (!atDesk && !scrolling && !travelling) position();
+  if (atDesk) settle();
 }
+request.addEventListener('focusin',workAlongside);
+request.addEventListener('input',workAlongside);
+document.addEventListener('pointermove',event=>{
+  if (event.pointerType!=='mouse' || travelling || scrolling || grab || !bubble.hidden ||
+      atDesk || !drawn || performance.now()-lastLook<6000 || still()) return;
+  const dx = event.clientX - (drawn.x+drawn.size/2);
+  if (Math.hypot(dx,event.clientY-drawn.base+drawn.size/2)>94) return;
+  lastLook = performance.now();
+  dock.classList.toggle('rightward',dx>0);
+  pose('look');
+  clearTimeout(idleTimer);
+  idleTimer=setTimeout(()=>{settle();schedule();},1650);
+},{passive:true});
 
 function paint(x,base,size,width) {
   drawn = {x,base,size};
@@ -144,105 +344,16 @@ function paint(x,base,size,width) {
   const centered = Math.max(spaceRight,x) < 253;
   dock.classList.toggle('middle', centered);
   dock.classList.toggle('other-side', !centered && spaceRight > x);
-  dock.classList.toggle('under', base < bar.offsetHeight + 165);
+  dock.classList.toggle('under', base < 245);
   dock.style.setProperty('--reply-x', Math.round(clamp(10, x + size/2 - 119, width - 248) - x) + 'px');
   dock.style.setProperty('--size', Math.round(size) + 'px');
   dock.style.setProperty('--x', Math.round(x) + 'px');
   dock.style.setProperty('--y', Math.round(base - size) + 'px');
 }
 
-// Use the last drawn position, including the end of a drag. Re-aim on
-// each frame so a reversing scroll never restarts a preset animation.
-function approach(x,base,size,now) {
-  const dt = clamp(0,now - lastFrame,travelling ? 32 : 17);
-  lastFrame = now;
-  if (!drawn || calm.matches || resting) return {x,base,size};
-  const dx = x - drawn.x, dy = base - drawn.base, ds = size - drawn.size;
-  const distance = Math.max(Math.hypot(dx,dy), Math.abs(ds)*3);
-  if (Math.abs(dx + ds/2) > 1) dock.classList.toggle('rightward', dx + ds/2 > 0);
-  const stride = Math.min(1.48, .24 + distance / 65) * dt;
-  if (distance <= Math.max(1,stride)) return {x,base,size};
-  const t = stride / distance;
-  return {
-    x:drawn.x + dx*t,
-    base:drawn.base + dy*t,
-    size:drawn.size + ds*t,
-    inTransit:true
-  };
-}
-
-function position(now = performance.now()) {
-  frame = null;
-  const y = Math.max(0, window.scrollY);
-  const width = document.documentElement.clientWidth;
-  const height = innerHeight;
-  if (grab) return;
-  if (placed && Math.abs(y-previousY) < .2 && placed.x + placed.size <= width && placed.top + placed.size <= height) return;
-  placed = null;
-  const line = home.getBoundingClientRect();
-  const formBox = request.getBoundingClientRect();
-  const pos = route(y,width,height,line,formBox);
-  following = !resting && !calm.matches && (pos.header || Math.abs(pos.base-line.top-1) > 1 ||
-    Math.abs(pos.x - line.right + pos.size + 5) > 1);
-  // Keep the navigation stable when switching between two dividers.
-  document.body.classList.toggle('cat-room', width < 930 && !calm.matches && !resting);
-  let {x,base,size} = pos;
-  if (pos.header) {
-    const start = logo.getBoundingClientRect().right;
-    const gap = nav.getBoundingClientRect().left - start;
-    size = Math.max(28, Math.min(48, gap - 6));
-    x = start + 3 + (gap - size - 6) * pos.fraction;
-    base = bar.offsetHeight - 1;
-  }
-  // Take the corner at the desk instead of cutting across the inputs.
-  // Going back up, clear the form before turning onto the divider.
-  let corner = false;
-  if (drawn && width >= 930 && !calm.matches && !resting && formBox.width) {
-    const rail = formBox.top - 36;
-    if (pos.desk && !pos.header && x + size <= formBox.left - 4 && drawn.x + drawn.size > formBox.left - 4) {
-      base = drawn.base - drawn.size > formBox.bottom ? formBox.bottom + size + 8 : rail;
-      corner = true;
-    } else if (!pos.desk && drawn.x + drawn.size <= formBox.left && drawn.base > rail &&
-        x + size > formBox.left && base < rail) {
-      x = drawn.x;
-      size = drawn.size;
-      corner = true;
-    }
-  }
-  const next = approach(x,base,size,now);
-  const far = drawn && Math.hypot(x-drawn.x,base-drawn.base) > 60;
-  if (far && !travelling && next.inTransit && cat.animate && !dock.hidden) {
-    // A small lift over breaks in the path. The actual button travels too.
-    hop?.cancel();
-    hop = cat.animate([
-      {transform:'none'}, {transform:'translateY(-12px)',offset:.4}, {transform:'none'}
-    ], {duration:260,easing:'ease-in-out'});
-  }
-  travelling = corner || Boolean(next.inTransit);
-  // A fast page jump can put a field under the moving cat for a few frames.
-  const crossesForm = travelling && next.x + next.size > formBox.left - 8 && next.x < formBox.right + 8 &&
-    next.base > formBox.top - 80 && next.base - next.size < formBox.bottom + 80;
-  pet.style.pointerEvents = crossesForm ? 'none' : '';
-  atDesk = Boolean(pos.desk) && !travelling;
-  dock.classList.toggle('at-desk', atDesk);
-  paint(next.x,next.base,next.size,width);
-  if (Math.abs(y-previousY) > .2) {
-    moving = following;
-    clearTimeout(stopTimer);
-    stopTimer = setTimeout(() => { moving = false; settle(); }, 190);
-    if (!bubble.hidden) dismiss();
-  }
-  previousY = y;
-  settle();
-  dock.hidden = false;
-  pet.tabIndex = next.base <= bar.offsetHeight || next.base-next.size >= height ? -1 : 0;
-  if (travelling) queuePosition();
-}
-function queuePosition() {
-  if (frame == null) frame = requestAnimationFrame(position);
-}
 function react(name, text) {
   clearTimeout(closeTimer);
+  interrupt();
   pose(name, true);
   bubble.hidden = false;
   message.textContent = text;
@@ -254,14 +365,14 @@ function react(name, text) {
   }, 6500);
 }
 // Move the same button, including its hit area. Ignore tiny finger movements.
-let grab, placed, suppressClick = false;
-const bounds = () => ({width:document.documentElement.clientWidth, height:window.innerHeight});
 function place(x, top, size) {
   const {width,height} = bounds();
   x = clamp(4, x, width - size - 4);
   top = clamp(4, top, height - size - 6);
-  travelling = false;
-  pet.style.pointerEvents = '';
+  interrupt();
+  surface = null;
+  atDesk = false;
+  shield(false);
   placed = {x,top,size};
   paint(x,top+size,size,width);
 }
@@ -270,40 +381,24 @@ function drop() {
   // Avoid parking on top of navigation, links or demo controls.
   const {width, height} = bounds();
   const {x,top,size} = placed;
-  const targets = [...document.querySelectorAll('a,button,summary,input,textarea,select,label,form small')].filter(el =>
-    !dock.contains(el) && !el.hidden).map(el => el.getBoundingClientRect()).filter(rect =>
-    rect.width && rect.height && rect.bottom > 0 && rect.top < height);
-  const clear = (a,b) => a>=4 && b>=bar.offsetHeight+4 &&
-    a+size<=width-4 && b+size<=height-6 && !targets.some(r =>
-      a+size+3>r.left && a-3<r.right && b+size>r.top && b-5<r.bottom);
-  // Prefer an empty spot near the drop. If space is tight, prioritize
-  // keeping links accessible over moving the cat far from the pointer.
-  const textRects = [];
-  const range = document.createRange();
-  for (const el of document.querySelectorAll('main p, main h1, main h2, main h3, main h4')) {
-    const box = el.getBoundingClientRect();
-    if (!box.height || box.bottom < top-140 || box.top > top+size+140 ||
-        dock.contains(el) || getComputedStyle(el).visibility === 'hidden') continue;
-    range.selectNodeContents(el);
-    textRects.push(...range.getClientRects());
+  const targets = obstacles(height);
+  function clear(a,b) {
+    return a>=5 && b>=bar.offsetHeight+5 && a+size<=width-5 && b+size<=height-6 &&
+      !targets.some(r=>overlaps(a,b+size,size,r));
   }
-  const open = (a,b) => clear(a,b) && !textRects.some(r =>
-    a+size>r.left && a<r.right && b+size>r.top && b<r.bottom);
-  if (!open(x,top)) {
-    let fallback = clear(x,top) ? [x,top] : null;
-    let best;
-    for (let d=8;d<=Math.max(width,height);d+=8) {
-      const near = [[x,top-d],[x,top+d],[x-d,top],[x+d,top],
-        [x-d,top-d],[x+d,top-d],[x-d,top+d],[x+d,top+d]];
-      fallback ??= near.find(([a,b]) => clear(a,b));
-      best = near.find(([a,b]) => open(a,b));
-      if (best || (fallback && d>=128)) break;
-    }
-    const point = best || fallback || [x,Math.max(top,bar.offsetHeight+4)];
-    place(point[0],point[1],size);
+  let best;
+  for (let d=0;d<=128 && !best;d+=8) {
+    best = [[x,top-d],[x,top+d],[x-d,top],[x+d,top],
+      [x-d,top-d],[x+d,top-d],[x-d,top+d],[x+d,top+d]].find(p=>clear(...p));
   }
-  moving = false;
+  if (!best) {
+    placed = null;
+    position();
+    return;
+  }
+  place(best[0],best[1],size);
   pose('alert');
+  schedule(random(5500,9500));
   if (!calm.matches && cat.animate) {
     hop?.cancel();
     hop = cat.animate([
@@ -346,27 +441,26 @@ function endGrab(event, cancelled) {
   if (pet.hasPointerCapture(g.id)) pet.releasePointerCapture(g.id);
   suppressClick = g.dragged || cancelled;
   if (!g.dragged) {
-    if (travelling || window.scrollY !== previousY) queuePosition();
-    else if (bubble.hidden && cat.dataset.pose === 'walk' && !moving) settle();
+    if (cancelled || scrolling) queuePosition();
+    else { settle(); schedule(); }
     return;
   }
   cancelAnimationFrame(g.raf);
   cat.style.removeProperty('--swing');
   dock.classList.remove('dragging');
-  moving = false;
+
   if (!cancelled) {
     // Preserve the paws' landing point as the long pose becomes a seated cat.
     place(g.left + (g.size-g.box.width)/2, g.top + g.size*1.76 - g.box.width, g.box.width);
     drop();
-  } else if (placed) {
-    place(placed.x,placed.top,placed.size);
-    settle();
-  } else position();
+  } else { placed = null; position(); }
 }
 // Capture the pointer immediately, but leave the cat on the ground until
 // the pointer crosses the original hit area. Never move this boundary.
 pet.addEventListener('pointerdown', event => {
   if (!event.isPrimary || event.button !== 0 || grab) return;
+  interrupt();
+  clearTimeout(stopTimer);
   suppressClick = false;
   const box = dock.getBoundingClientRect();
   const {left,right,top,bottom} = pet.getBoundingClientRect();
@@ -384,7 +478,7 @@ pet.addEventListener('pointermove', event => {
     if (x >= grab.leftEdge && x <= grab.rightEdge &&
         y >= grab.topEdge && y <= grab.bottomEdge) return;
     grab.dragged = true;
-    travelling = false;
+    scrolling = false;
     clearTimeout(stopTimer);
     hop?.cancel();
     dismiss();
@@ -422,17 +516,17 @@ pet.addEventListener('click', event => {
     suppressClick = false;
     return;
   }
+  if (resting) return react('alert','Another five minutes?');
   react(...replies[pets++ % replies.length]);
 });
 
-treat.addEventListener('click', () => react('love', 'Crunch. That was worth the walk.'));
+treat.addEventListener('click', () => react('treat', 'Crunch. That was worth the walk.'));
 nap.addEventListener('click', () => {
   placed = null;
   resting = !resting;
   dismiss();
   position();
-  if (following || home.getBoundingClientRect().top > bar.offsetHeight) pet.focus({preventScroll:true});
-  else nap.blur();
+  pet.focus({preventScroll:true});
 });
 dock.addEventListener('keydown', event => {
   if (event.key === 'Escape') {
@@ -446,8 +540,23 @@ dock.addEventListener('focusout', event => {
   if (event.relatedTarget && !dock.contains(event.relatedTarget)) dismiss();
 });
 document.addEventListener('pointerdown', event => { if (!dock.contains(event.target)) dismiss(); });
-for (const event of ['load','scroll','resize']) window.addEventListener(event, queuePosition, {passive:true});
-window.visualViewport?.addEventListener('resize', queuePosition, {passive:true});
-calm.addEventListener('change', () => { hop?.cancel(); placed = null; dismiss(); queuePosition(); });
-if ('ResizeObserver' in window) new ResizeObserver(queuePosition).observe(document.body);
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',queuePosition,{passive:true});
+window.visualViewport?.addEventListener('resize',queuePosition,{passive:true});
+calm.addEventListener('change', () => { hop?.cancel(); placed = null; dismiss(); position(); });
+const pause = () => {
+  interrupt();
+  clearTimeout(stopTimer);
+  scrolling = false;
+  if (!grab) settle();
+};
+document.addEventListener('visibilitychange',()=>document.hidden ? pause() : position());
+for (const panel of document.querySelectorAll('dialog')) {
+  new MutationObserver(()=>panel.open ? pause() : position()).observe(panel,{attributes:true,attributeFilter:['open']});
+}
+if ('ResizeObserver' in window) {
+  const observer = new ResizeObserver(queuePosition);
+  observer.observe(document.body);
+  observer.observe(request);
+}
 position();

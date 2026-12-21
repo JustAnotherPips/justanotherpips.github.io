@@ -2,7 +2,7 @@
 
 [Portfolio](https://justanotherpips.github.io/) · [Résumé](Matthew_Rod_Tejano_Resume.pdf) · [GitHub](https://github.com/JustAnotherPips)
 
-The homepage lets visitors start with a task. The résumé links directly to [the contact section](https://justanotherpips.github.io/#contact). Project links select a relevant task type, give an example and set the subject of the fallback email link. The offer covers an initial review and suggested next steps.
+The homepage introduces my web and Android development, debugging and AI automation work. The project index links to three examples. The résumé links directly to [the contact section](https://justanotherpips.github.io/#contact). Project links select a relevant task type, give an example and set the subject of the fallback email link. The offer covers an initial review and suggested next steps.
 
 ## Contact form
 
@@ -10,12 +10,13 @@ The form in index.html uses contact.mjs. It sends a single multipart POST to the
 
 The form checks required fields and disables repeat submissions while waiting. A successful response replaces the fields with an inline acknowledgment. Errors leave the draft in the form. Visitors can use the email address directly even if JavaScript is unavailable. The page does not save drafts to local storage.
 
-All local copies simulate the submission and display a preview notice. The separate single-file preview opens at the contact section, embeds the résumé, removes the endpoint and blocks outbound form requests. Test with fictional information. Local checks cannot verify Formspree activation, filtering or delivery to the intended inbox.
+All local copies simulate the submission and display a preview notice. The page allows form requests only to the configured Formspree endpoint. Test with fictional information. Local checks cannot verify Formspree activation, filtering or delivery to the intended inbox.
 
 ## Selected work
 
-- **GOM Marketplace** shows the Android app for a gaming marketplace. Use the arrows, swipe, or pick a screen to explore listing creation and safety guides. Select the center phone to enlarge it.
-- **GOM Post Desk** illustrates a private automation prototype with a fictional listing. A rule can queue a Discord job when its checks pass. The simulation starts with one announcement after those checks. Lower the price from ₱2,500 to ₱2,250, mark the listing sold and try an older update. The same message, M-07, loses its price and listing link when sold. In this example, the late price update was older than the simulated sale and was ignored. The bike shop is a possible adaptation. The demo sends no requests to a model, account or posting service. Select any step or use the action buttons. The steps also read in order without JavaScript.
+- **GOM Marketplace** pairs real Android screenshots with a walkthrough of browsing, selling and checking account safety. Scroll, swipe or select a screen on the phone. Select the screenshot to enlarge it.
+- **GOM Post Desk** simulates one Discord announcement for a fictional listing. A rule can queue a post if its checks pass. Scroll or use the action below the announcement to follow message M-07 as the price drops from ₱2,500 to ₱2,250 and the seller marks it sold. In this example, a late price update dated before the sale was ignored. The demo makes no live AI or posting requests.
+- **Post Desk testing** recorded 4 passes, 4 partial results, 3 blocked cases and 1 failure in the original dry run. With AI off, an unrelated question produced a sales draft. The fix was retested in isolation. The original totals still describe the initial run.
 - **Call of Debug** includes an illustrated turn from a multiplayer thesis project in development. The browser exercise checks a limited SELECT query against sample scores using JavaScript. It never connects to a database. The optional timing chart covers one earlier local test of the C# code runner.
 
 ## Local preview
@@ -24,8 +25,12 @@ From the extracted directory containing `index.html`, run `python -m http.server
 
 ## Interactions
 
-The gallery and project examples stay on the selected screen until the visitor chooses another. The pixel tabby in `companion.mjs` follows the section dividers on scroll. It uses the margins or a gap in the phone header when changing sections. The cat walks from its current position, turns if you reverse direction and hops onto the contact divider. On desktop it approaches through the gap beside the form. Select the cat to pet it, give it a treat or let it nap. A tap, stationary press or small movement inside the original button keeps the cat grounded. Drag beyond the button and its small buffer to pick it up. The buffer is four pixels for a mouse or pen and nine for touch. The cat stays in the hanging pose until release, even if you move back inside. Drag with a mouse or finger, or focus the cat and use the arrow keys to move it. The cat stays where it lands until scrolling resumes. It moves clear of links and buttons when possible. To resume, return to the first divider and select Follow me. Escape closes the bubble. In the contact section the tabby sleeps on the middle divider, wakes on focus and uses a laptop while someone types. It reacts to input events without reading any text. It rests after a pause. On small screens it uses the navigation gap if the divider scrolls away. The cat stays at the first divider when reduced motion is enabled.
+The illustrated projects follow the section being read. A manual selection remains until the reader reaches another step. The SQL exercise checks the starter query and lets visitors run their own fixes.
+
+The pixel tabby wanders, looks around, grooms, plays and sleeps. It chooses its next perch after scrolling settles. Tap to pet it, offer a treat or let it nap. Drag outside the original button and its small buffer to pick it up. The buffer is four pixels for a mouse or pen and nine for touch. The cat rests briefly after landing, then resumes exploring. The arrow keys move the focused cat. Escape closes the bubble or calls it back.
+
+At the contact form the cat reacts to typing without reading what visitors enter. Reduced motion keeps the cat still and disables decorative animation.
 
 ## Assets
 
-The screenshots show GOM for Android. The board illustration represents a sample turn. The pixel tabby has four resting and reaction poses, a four-frame walk cycle and a separate pickup sprite. Font licenses are included in `fonts/`.
+The desk illustration is in `studio.svg`. The Android screenshots and tabby sprites use WebP. Additional cat poses are in `tabby-actions.svg`. The board illustration represents a sample turn. Font licenses are included in `fonts/`.
